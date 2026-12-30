@@ -15,11 +15,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - name: Make the Xcode project
-        run: |
-          brew install xcodegen >/dev/null
-          xcodegen generate
-          xcodebuild -version
+      - run: xcodebuild -version
       - name: Pick a simulator
         run: |
           xcrun simctl list devices available -j > devices.json

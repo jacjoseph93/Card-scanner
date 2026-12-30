@@ -1,10 +1,10 @@
-// Builds App/Resources/sets.tsv and cards.tsv from the open TCGdex card database (MIT).
+// Builds App/Resources/sets.txt and cards.txt from the open TCGdex card database (MIT).
 //
 //   git clone --depth 1 https://github.com/tcgdex/cards-database /tmp/tcgdex
 //   bun tools/build-cards.ts /tmp/tcgdex App/Resources
 //
-// sets.tsv   region  id  code  printed  date  en  ja  zh-tw  zh-cn
-// cards.tsv  setRow  localId  kind  rarity  hp  dex  en  ja  zh-tw  zh-cn
+// sets.txt   region  id  code  printed  date  en  ja  zh-tw  zh-cn
+// cards.txt  setRow  localId  kind  rarity  hp  dex  en  ja  zh-tw  zh-cn
 import { readdirSync, existsSync, writeFileSync, mkdirSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 
@@ -89,8 +89,8 @@ for (const c of cards) if (!c.en && c.kind === 'P' && c.dex.length) {
 }
 
 mkdirSync(out, { recursive: true })
-writeFileSync(join(out, 'sets.tsv'), sets.map((s) => s.join('\t')).join('\n') + '\n')
-writeFileSync(join(out, 'cards.tsv'), cards.map((c) => [c.set, c.id, c.kind, c.rarity, c.hp, c.dex.join(','), c.en, c.ja, c.tw, c.cn].join('\t')).join('\n') + '\n')
+writeFileSync(join(out, 'sets.txt'), sets.map((s) => s.join('\t')).join('\n') + '\n')
+writeFileSync(join(out, 'cards.txt'), cards.map((c) => [c.set, c.id, c.kind, c.rarity, c.hp, c.dex.join(','), c.en, c.ja, c.tw, c.cn].join('\t')).join('\n') + '\n')
 console.log(`filled ${fixedNames} Japanese names and ${fixedDex} Pokédex numbers`)
 const n = (k: keyof Row, r: string) => cards.filter((c) => c[k] && sets[c.set][0] === r).length
 console.log(`${sets.length} sets, ${cards.length} cards: English ${n('en', 'en')}, Japanese ${n('ja', 'asia')}, Traditional Chinese ${n('tw', 'asia')}, Simplified Chinese ${n('cn', 'asia')}`)

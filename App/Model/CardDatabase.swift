@@ -100,7 +100,7 @@ final class CardDatabase {
             guard let url = bundle.url(forResource: name, withExtension: ext), let data = try? Data(contentsOf: url) else { return "" }
             return String(decoding: data, as: UTF8.self)
         }
-        return CardDatabase(sets: text("sets", "tsv"), cards: text("cards", "tsv"), han: text("han", "txt"))
+        return CardDatabase(sets: text("sets", "txt"), cards: text("cards", "txt"), han: text("han", "txt"))
     }
 
     func set(of card: Card) -> CardSet { sets[card.set] }

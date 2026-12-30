@@ -21,8 +21,6 @@ jobs:
         run: |
           for n in TEAM KEY_ID ISSUER KEY; do [ -n "${!n}" ] || { echo "::error::Missing secret for $n. See docs/APP-STORE.md"; exit 1; }; done
           [[ "$VERSION" =~ ^[0-9]+(\.[0-9]+){0,2}$ ]] || { echo "::error::Version must look like 1.0 or 1.0.1"; exit 1; }
-      - name: Make the Xcode project
-        run: brew install xcodegen >/dev/null && xcodegen generate
       - name: Build
         run: |
           xcodebuild archive -project CardScanner.xcodeproj -scheme CardScanner -destination "generic/platform=iOS" -archivePath build/CardScanner.xcarchive \

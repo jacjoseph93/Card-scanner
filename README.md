@@ -14,7 +14,7 @@ A simple iPhone app for scanning raw (ungraded) Pokémon cards. Point the camera
 
 ## Building
 
-Every push to `main` builds the app and runs the tests on GitHub (see the Actions tab). To open it on a Mac: `brew install xcodegen && xcodegen generate`, then open `CardScanner.xcodeproj`.
+On a Mac, open `CardScanner.xcodeproj` in Xcode and follow [START HERE.txt](START%20HERE.txt). Every push to `main` also tests the card logic on Linux, and builds the whole app when GitHub has a Mac free (see the Actions tab).
 
 To pick up new sets, rebuild the card list:
 

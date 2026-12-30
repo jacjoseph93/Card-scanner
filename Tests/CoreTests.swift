@@ -9,7 +9,7 @@ let database = CardDatabase.bundled(Bundle(for: Camera.self))
 let database: CardDatabase = {
     let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("App/Resources")
     func text(_ name: String) -> String { (try? String(contentsOf: folder.appendingPathComponent(name), encoding: .utf8)) ?? "" }
-    return CardDatabase(sets: text("sets.tsv"), cards: text("cards.tsv"), han: text("han.txt"))
+    return CardDatabase(sets: text("sets.txt"), cards: text("cards.txt"), han: text("han.txt"))
 }()
 #endif
 
