@@ -1,0 +1,58 @@
+name: Build and test
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: "build-${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make the Xcode project
+        run: |
+          brew install xcodegen >/dev/null
+          xcodegen generate
+          xcodebuild -version
+      - name: Pick a simulator
+        run: |
+          xcrun simctl list devices available -j > devices.json
+          python3 - <<'P' >> "$GITHUB_ENV"
+          import json,re
+          d=json.load(open('devices.json'))['devices']
+          best=max(((tuple(map(int,re.findall(r'\d+',k.split('iOS-')[1]))),x['name'],x['udid']) for k,v in d.items() if 'iOS-' in k for x in v if re.fullmatch(r'iPhone \d+ Pro',x['name'])))
+          print('SIM='+best[2])
+          P
+      - name: Test
+        run: |
+          set -o pipefail
+          xcodebuild test -project CardScanner.xcodeproj -scheme CardScanner -destination "id=$SIM" -derivedDataPath build CODE_SIGNING_ALLOWED=NO 2>&1 | tee test.log | grep -E "error:|warning: .*App/|Test Case.*(failed|skipped)|Executed|ROUNDTRIP|LIVE|READ |TEST " || true
+          grep -q "TEST SUCCEEDED" test.log
+      - name: Say what went wrong
+        if: failure()
+        run: grep -E "error:|\*\* " test.log | sort -u | head -30 | sed 's/^/::error::/' || true
+      - name: Take screenshots
+        run: |
+          xcrun simctl bootstatus "$SIM" -b >/dev/null
+          APP=$(find build/Build/Products -name "CardScanner.app" -maxdepth 2 | head -1)
+          xcrun simctl install "$SIM" "$APP"
+          xcrun simctl status_bar "$SIM" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+          mkdir -p shots
+          for look in light dark; do
+            xcrun simctl ui "$SIM" appearance $look
+            for mode in scan ask list detail; do
+              xcrun simctl terminate "$SIM" com.jacjoseph.cardscanner 2>/dev/null || true
+              xcrun simctl launch "$SIM" com.jacjoseph.cardscanner -demo $mode >/dev/null
+              sleep 6
+              xcrun simctl io "$SIM" screenshot "shots/$look-$mode.png" 2>/dev/null
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results
+          path: |
+            shots
+            test.log

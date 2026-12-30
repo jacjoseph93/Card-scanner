@@ -1,0 +1,42 @@
+name: Send to TestFlight
+# Run by hand from the Actions tab. Needs the four secrets described in docs/APP-STORE.md.
+on:
+  workflow_dispatch:
+    inputs:
+      version: { description: "Version number people see", default: "1.0", required: true }
+permissions: { contents: read }
+jobs:
+  release:
+    runs-on: macos-26
+    timeout-minutes: 60
+    env:
+      TEAM: ${{ secrets.APPLE_TEAM_ID }}
+      KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+      KEY: ${{ secrets.ASC_KEY }}
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the secrets are there
+        run: |
+          for n in TEAM KEY_ID ISSUER KEY; do [ -n "${!n}" ] || { echo "::error::Missing secret for $n. See docs/APP-STORE.md"; exit 1; }; done
+          [[ "$VERSION" =~ ^[0-9]+(\.[0-9]+){0,2}$ ]] || { echo "::error::Version must look like 1.0 or 1.0.1"; exit 1; }
+      - name: Make the Xcode project
+        run: brew install xcodegen >/dev/null && xcodegen generate
+      - name: Build
+        run: |
+          xcodebuild archive -project CardScanner.xcodeproj -scheme CardScanner -destination "generic/platform=iOS" -archivePath build/CardScanner.xcarchive \
+            MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" CODE_SIGNING_ALLOWED=NO -quiet
+      - name: Sign and upload
+        run: |
+          umask 077; printf '%s\n' "$KEY" > "$RUNNER_TEMP/key.p8"
+          cat > "$RUNNER_TEMP/export.plist" <<P
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict><key>method</key><string>app-store-connect</string><key>destination</key><string>upload</string><key>signingStyle</key><string>automatic</string><key>teamID</key><string>$TEAM</string><key>uploadSymbols</key><true/></dict></plist>
+          P
+          xcodebuild -exportArchive -archivePath build/CardScanner.xcarchive -exportPath build/export -exportOptionsPlist "$RUNNER_TEMP/export.plist" \
+            -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/key.p8" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER"
+      - name: Remove the key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/key.p8"

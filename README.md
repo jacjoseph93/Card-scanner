@@ -1,0 +1,32 @@
+# Card Scanner
+
+A simple iPhone app for scanning raw (ungraded) Pokémon cards. Point the camera at a card and it names it, prices it and adds it to your list. Cards worth keeping are flagged, even when they look basic.
+
+- **English, Japanese and Chinese.** 38,000 cards are built in. Japanese and Chinese cards show the English name too.
+- **Reads on the phone.** Photos are never uploaded. Only the card's ID goes out, to look up its price.
+- **Your list.** Quantities, total value, a "worth keeping" filter, and spreadsheet export.
+
+## What it can't do yet
+
+- About four in five Japanese cards and just over half of the Traditional Chinese cards have a market price to look up. The rest are catalogued without one.
+- Only about 900 Simplified Chinese cards are in the database. Others can be saved with what was read off the card.
+- It can't tell a normal card from a reverse holo by looking. When the finish changes the price, it asks you to check.
+
+## Building
+
+Every push to `main` builds the app and runs the tests on GitHub (see the Actions tab). To open it on a Mac: `brew install xcodegen && xcodegen generate`, then open `CardScanner.xcodeproj`.
+
+To pick up new sets, rebuild the card list:
+
+```
+git clone --depth 1 https://github.com/tcgdex/cards-database /tmp/tcgdex
+bun tools/build-cards.ts /tmp/tcgdex App/Resources
+```
+
+Getting it onto the App Store: [docs/APP-STORE.md](docs/APP-STORE.md).
+
+## Credits
+
+Card list and prices: [TCGdex](https://tcgdex.dev) (MIT), with market figures from TCGplayer and Cardmarket. Exchange rates: [Frankfurter](https://frankfurter.dev). Chinese character table: [OpenCC](https://github.com/BYVoid/OpenCC) (Apache 2.0).
+
+Unofficial. Not made, endorsed or supported by Nintendo, Creatures, GAME FREAK or The Pokémon Company.
