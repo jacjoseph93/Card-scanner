@@ -57,7 +57,7 @@ final class CardCollection {
     private struct Saved: Codable { var entries: [Entry]; var rates: ExchangeRates }
 
     init(folder: URL? = nil, defaults: UserDefaults = .standard, prices: PriceService = PriceService()) {
-        self.folder = folder ?? URL.applicationSupportDirectory.appending(path: "CardCollection", directoryHint: .isDirectory)
+        self.folder = folder ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appending(path: "CardCollection", directoryHint: .isDirectory)
         self.defaults = defaults; self.prices = prices
         let local = Locale.current.currency?.identifier ?? "AUD"
         currency = defaults.string(forKey: "currency") ?? (ExchangeRates.currencies.contains(local) ? local : "USD")
@@ -93,7 +93,7 @@ final class CardCollection {
 
     func remove(_ id: String) {
         entries.removeAll { $0.id == id }; save()
-        photos.removeObject(forKey: id as NSString); try? FileManager.default.removeItem(at: photoFile(id))
+        photos.removeObject(forKey: NSString(string: id)); try? FileManager.default.removeItem(at: photoFile(id))
     }
 
     private func change(_ id: String, _ edit: (inout Entry) -> Void) {
@@ -117,14 +117,14 @@ final class CardCollection {
     // MARK: Photos
 
     private func setPhoto(_ image: UIImage, for id: String) {
-        photos.setObject(image, forKey: id as NSString)
+        photos.setObject(image, forKey: NSString(string: id))
         try? image.jpegData(compressionQuality: 0.8)?.write(to: photoFile(id), options: .atomic)
     }
 
     func photo(_ id: String) -> UIImage? {
-        if let known = photos.object(forKey: id as NSString) { return known }
+        if let known = photos.object(forKey: NSString(string: id)) { return known }
         guard let image = UIImage(contentsOfFile: photoFile(id).path) else { return nil }
-        photos.setObject(image, forKey: id as NSString)
+        photos.setObject(image, forKey: NSString(string: id))
         return image
     }
 
@@ -192,7 +192,7 @@ final class CardCollection {
     }
 
     func exportFile() throws -> URL {
-        let url = URL.temporaryDirectory.appending(path: "my-cards.csv")
+        let url = FileManager.default.temporaryDirectory.appending(path: "my-cards.csv")
         try Data(csv().utf8).write(to: url, options: .atomic)
         return url
     }

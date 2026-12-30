@@ -7,7 +7,7 @@ import XCTest
 
 @MainActor final class CollectionTests: XCTestCase {
     private func make(_ folder: URL? = nil) -> (CardCollection, URL) {
-        let f = folder ?? URL.temporaryDirectory.appending(path: UUID().uuidString)
+        let f = folder ?? FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
         let offline = URLSessionConfiguration.ephemeral; offline.protocolClasses = [NoNetwork.self]
         let c = CardCollection(folder: f, defaults: UserDefaults(suiteName: UUID().uuidString)!, prices: PriceService(session: URLSession(configuration: offline)))
         c.currency = "USD"; c.keepPrice = 5
