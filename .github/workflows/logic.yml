@@ -1,7 +1,7 @@
 name: Test card logic
 # Runs on Linux: card matching, number reading and prices. No Mac needed.
 on:
-  push: { branches: [main, checks] }
+  push: { branches: [main] }
   pull_request:
   workflow_dispatch:
 permissions: { contents: read }
