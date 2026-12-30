@@ -1,4 +1,6 @@
+#if canImport(CoreGraphics)
 import CoreGraphics
+#endif
 import Foundation
 
 /// One line of text found on a card. The box is 0 to 1 with the origin at the top left.

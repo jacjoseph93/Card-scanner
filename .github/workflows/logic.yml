@@ -1,0 +1,21 @@
+name: Test card logic
+# Runs on Linux: card matching, number reading and prices. No Mac needed.
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  logic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test
+        run: |
+          swift --version
+          set +e
+          swift test 2>&1 | tee test.log | grep -vE "^\[[0-9]+/[0-9]+\]"
+          code=${PIPESTATUS[0]}
+          grep -E "error:|ROUNDTRIP|LIVE|Executed .* tests" test.log | sort -u | head -9 | while read -r l; do [ $code = 0 ] && echo "::notice::$l" || echo "::error::$l"; done
+          exit $code

@@ -10,7 +10,7 @@ jobs:
     # Two kinds of Mac, because GitHub sometimes runs short of one of them.
     strategy:
       fail-fast: false
-      matrix: { mac: [macos-26-intel, macos-26] }
+      matrix: { mac: [macos-15-intel, macos-15, xcode-27] }
     runs-on: ${{ matrix.mac }}
     timeout-minutes: 45
     steps:

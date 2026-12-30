@@ -1,4 +1,7 @@
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 
 /// One version of a card (normal, reverse holo, first edition...) and what it sells for ungraded.
 struct Printing: Codable, Hashable {
