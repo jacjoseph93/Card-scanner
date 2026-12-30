@@ -1,7 +1,7 @@
 name: Test card logic
 # Runs on Linux: card matching, number reading and prices. No Mac needed.
 on:
-  push: { branches: [main] }
+  push: { branches: [main, checks] }
   pull_request:
   workflow_dispatch:
 permissions: { contents: read }
@@ -11,6 +11,10 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: Check every file reads as valid Swift
+        run: |
+          find App Tests -name "*.swift" -print0 | xargs -0 swiftc -frontend -parse -enable-bare-slash-regex 2>&1 | tee parse.log
+          ! grep -E "error:" parse.log | head -9 | sed 's/^/::error::/' | grep .
       - name: Test
         run: |
           swift --version

@@ -2,6 +2,13 @@ import Foundation
 import Observation
 import UIKit
 
+/// What one camera frame said.
+struct FrameReading {
+    var read: CardRead
+    var match: CardMatch
+    var photo: UIImage?
+}
+
 /// Turns a stream of readings into cards in the list.
 @MainActor @Observable
 final class ScanModel {

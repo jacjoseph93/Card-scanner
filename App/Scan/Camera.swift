@@ -4,13 +4,6 @@ import SwiftUI
 import UIKit
 import Vision
 
-/// What one camera frame said.
-struct FrameReading {
-    var read: CardRead
-    var match: CardMatch
-    var photo: UIImage?
-}
-
 /// Runs the camera and reads each frame. Reading takes longer than a frame, so frames that arrive meanwhile are dropped.
 final class Camera: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate {
     enum State { case idle, running, denied, unavailable }

@@ -2,7 +2,7 @@ import Foundation
 import XCTest
 @testable import CardScanner
 
-#if canImport(UIKit)
+#if !os(Linux)
 let database = CardDatabase.bundled(Bundle(for: Camera.self))
 #else
 /// On Linux only the card logic is tested, and the lists are read straight from the source folder.
