@@ -20,6 +20,7 @@ struct CardRead {
     var codes: Set<String> = []
     var hp: Int?
     var dex: Int?
+    var year: Int?           // latest copyright year
     var script = Script.latin
     var nameLines: [String] = []   // folded, top of the card first
     var rawName = ""
@@ -56,6 +57,9 @@ struct CardRead {
         for line in lines {
             let t = line.text
             if hp == nil, line.box.midY < top + height * 0.3, let m = t.firstMatch(of: /(?i)HP\s*([0-9]{2,3})|([0-9]{2,3})\s*HP/) { hp = (m.1 ?? m.2).flatMap { Int($0) } }
+            if line.box.midY > top + height * 0.6, t.contains("©") || t.lowercased().contains("nintendo") {
+                for m in t.matches(of: /(?:19|20)[0-9]{2}/) { if let y = Int(m.output), (1995...2100).contains(y) { year = max(year ?? 0, y) } }
+            }
             if dex == nil, let m = t.firstMatch(of: /(?i)N[o0]\s?[.,:]?\s*([0-9]{3,4})/) { dex = Int(m.1) }
             if line.box.midY > top + height * 0.7 {
                 for token in t.split(whereSeparator: { !($0.isASCII && ($0.isLetter || $0.isNumber || $0 == "-")) }) {
@@ -121,9 +125,19 @@ struct CardMatcher {
             if read.codes.contains(set.code.uppercased()) { score += 2.5 }
             if let hp = read.hp, card.hp > 0 { score += hp == card.hp ? 1.2 : -0.4 }
             if let dex = read.dex, !card.dex.isEmpty { score += card.dex.contains(dex) ? 1.5 : -1 }
+            if let year = read.year, let released = Int(set.date.prefix(4)) {
+                let apart = abs(released - year)
+                score += apart == 0 ? 0.6 : apart == 1 ? 0.4 : apart > 3 ? -0.8 : 0
+            }
             if name > 0.6 || (number && total) { scored.append((score, name, number, total, card)) }
         }
-        scored.sort { $0.score != $1.score ? $0.score > $1.score : database.sets[$0.card.set].date > database.sets[$1.card.set].date }
+        // Cards printed without a number are old ones, so then the oldest sets come first.
+        let oldestFirst = read.number == nil
+        scored.sort { a, b in
+            if a.score != b.score { return a.score > b.score }
+            let first = database.sets[a.card.set].date, second = database.sets[b.card.set].date
+            return oldestFirst ? first < second : first > second
+        }
 
         guard let first = scored.first, first.score >= 4.5 else {
             return CardMatch(best: nil, sure: false, others: scored.prefix(8).map(\.card), language: language(nil, read))

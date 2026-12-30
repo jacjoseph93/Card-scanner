@@ -109,6 +109,13 @@ final class MatchingTests: XCTestCase {
     func testOldCardWithoutNumberAsks() {
         let m = match([(0.05, "ピカチュウ 40 HP"), (0.5, "ねずみポケモン LV.12"), (0.6, "かじる 10"), (0.95, "LV.12 No.025")])
         XCTAssertNotNil(m.best); XCTAssertFalse(m.sure); XCTAssertFalse(m.others.isEmpty)
+        XCTAssertEqual(m.best.map { database.set(of: $0).date.prefix(4) }, "1996") // the original 1996 set is offered first
+    }
+
+    func testYearIsRead() {
+        let read = CardRead(lines: lines([(0.05, "Pikachu"), (0.95, "58/102"), (0.97, "©1995, 96, 98 Nintendo, Creatures, GAMEFREAK. ©1999 Wizards")]), database: database)
+        XCTAssertEqual(read.year, 1999); XCTAssertEqual(read.number, "58")
+        XCTAssertEqual(CardMatcher(database: database).match(read).best.map { database.set(of: $0).id }, "base1")
     }
 
     func testOtherTextIsNotACard() {
