@@ -49,7 +49,7 @@ struct Card {
 }
 
 /// Every card the app knows, held in memory with the lookups the matcher needs. Immutable after loading.
-final class CardDatabase {
+final class CardDatabase: Sendable {
     let sets: [CardSet]
     let cards: [Card]
     let folder: NameFolder

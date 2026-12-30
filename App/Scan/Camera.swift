@@ -5,7 +5,8 @@ import UIKit
 import Vision
 
 /// Runs the camera and reads each frame. Reading takes longer than a frame, so frames that arrive meanwhile are dropped.
-final class Camera: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate {
+/// Everything that changes is only touched on `queue`, which is what makes it safe to share.
+final class Camera: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, @unchecked Sendable {
     enum State { case idle, running, denied, unavailable }
 
     let session = AVCaptureSession()
