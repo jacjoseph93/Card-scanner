@@ -7,7 +7,11 @@ permissions: { contents: read }
 concurrency: { group: "build-${{ github.ref }}", cancel-in-progress: true }
 jobs:
   build:
-    runs-on: macos-26
+    # Two kinds of Mac, because GitHub sometimes runs short of one of them.
+    strategy:
+      fail-fast: false
+      matrix: { mac: [macos-26-intel, macos-26] }
+    runs-on: ${{ matrix.mac }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -52,7 +56,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: results
+          name: results-${{ matrix.mac }}
           path: |
             shots
             test.log
