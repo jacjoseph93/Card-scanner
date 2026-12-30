@@ -32,7 +32,8 @@ final class ScanModel {
     @ObservationIgnored let database: CardDatabase
     @ObservationIgnored let collection: CardCollection
     @ObservationIgnored private var candidate: (id: String, count: Int)?
-    @ObservationIgnored private var unsure = 0, strays = 0
+    @ObservationIgnored private var unsure = 0
+    @ObservationIgnored private var strays = 0
     @ObservationIgnored private var settled: String?      // the card still in front of the camera
     @ObservationIgnored private var lastSeen = Date.distantPast
     @ObservationIgnored private var dismissed: String?    // the question you closed, so it does not pop straight back
