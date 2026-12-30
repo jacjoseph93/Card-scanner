@@ -74,7 +74,7 @@ struct CardRead {
         }
     }
 
-    private static func isDate(_ t: String) -> Bool { t.contains("©") || t.range(of: #"(19|20)[0-9]{2}\s*/"#, options: .regularExpression) != nil }
+    private static func isDate(_ t: String) -> Bool { t.range(of: #"(19|20)[0-9]{2}\s*/"#, options: .regularExpression) != nil }
 }
 
 struct CardMatch {

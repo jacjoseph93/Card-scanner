@@ -77,7 +77,7 @@ struct CollectionView: View {
                     }
                     Picker("Show", selection: $keepersOnly) {
                         Text("All").tag(false)
-                        Text("Worth keeping (\(collection.entries.filter(collection.isKeeper).count))").tag(true)
+                        Text("Worth keeping (\(collection.entries.filter { collection.isKeeper($0) }.count))").tag(true)
                     }
                     .pickerStyle(.segmented)
                 }
@@ -192,6 +192,7 @@ struct SettingsView: View {
         @Bindable var collection = collection
         NavigationStack {
             Form {
+                Group {
                 Section {
                     Picker("Currency", selection: $collection.currency) { ForEach(ExchangeRates.currencies, id: \.self) { Text($0) } }
                     Stepper(value: $collection.keepPrice, in: 1...500, step: collection.keepPrice < 20 ? 1 : 5) {
@@ -210,8 +211,9 @@ struct SettingsView: View {
                         ScrollView { Text(Self.licences).font(.footnote).frame(maxWidth: .infinity, alignment: .leading).padding() }.background(Theme.background).foregroundStyle(Theme.ink)
                     }
                 } footer: { Text("Unofficial. Not made, endorsed or supported by Nintendo, Creatures, GAME FREAK or The Pokémon Company.") }
+                }
+                .listRowBackground(Theme.panel)
             }
-            .listRowBackground(Theme.panel)
             .scrollContentBackground(.hidden).background(Theme.background).foregroundStyle(Theme.ink)
             .navigationTitle("Settings").navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }

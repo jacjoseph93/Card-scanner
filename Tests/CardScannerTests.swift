@@ -186,7 +186,7 @@ final class PriceTests: XCTestCase {
         model.receive(good); XCTAssertEqual(c.count, 1); XCTAssertTrue(model.isNew)
         for _ in 0..<5 { model.receive(good) }
         XCTAssertEqual(c.count, 1)
-        model.receive(nil, now: .now + 2); model.receive(good, now: .now + 3); model.receive(good, now: .now + 3.2)
+        model.receive(nil, now: Date.now + 2); model.receive(good, now: Date.now + 3); model.receive(good, now: Date.now + 3.2)
         XCTAssertEqual(c.count, 1); XCTAssertFalse(model.isNew)
     }
 

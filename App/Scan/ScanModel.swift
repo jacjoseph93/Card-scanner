@@ -48,9 +48,10 @@ final class ScanModel {
             unsure = 0; strays = 0
             if settled == entry.id { return }
             // Two frames have to agree before a card goes in the list.
-            candidate = candidate?.id == entry.id ? (entry.id, candidate!.count + 1) : (entry.id, 1)
+            let agreeing = candidate?.id == entry.id ? (candidate?.count ?? 0) + 1 : 1
+            candidate = (id: entry.id, count: agreeing)
             hint = "Reading"
-            if candidate!.count >= 2 { settled = entry.id; accept(entry, photo: reading.photo) }
+            if agreeing >= 2 { settled = entry.id; accept(entry, photo: reading.photo) }
             return
         }
         if settled != nil {
@@ -93,7 +94,8 @@ final class ScanModel {
     /// Keeps a card that is not in the database, with what was read off it.
     func saveUnlisted() {
         guard let q = question else { return }
-        let english = q.read.dex.flatMap { database.byDex[$0]?.lazy.map { self.database.cards[$0] }.first { !self.database.set(of: $0).asian }?.en } ?? ""
+        let sameSpecies = q.read.dex.flatMap { database.byDex[$0] } ?? []
+        let english = sameSpecies.map { database.cards[$0] }.first { !database.set(of: $0).asian }?.en ?? ""
         let name = q.read.rawName.isEmpty ? "Unknown card" : q.read.rawName
         close(); accept(Entry(unlisted: name, english: q.language == .english ? "" : english, number: q.read.printedNumber, language: q.language), photo: q.photo)
     }

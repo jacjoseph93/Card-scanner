@@ -109,7 +109,7 @@ final class Camera: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate {
 }
 
 enum CardGuide {
-    static let ratio = 63.0 / 88.0
+    static let ratio: CGFloat = 63 / 88
 
     /// Where the guide box sits in the camera picture, when the picture fills the view edge to edge.
     static func region(guide: CGRect, view: CGSize, picture: CGSize = CGSize(width: 1080, height: 1920)) -> CGRect {

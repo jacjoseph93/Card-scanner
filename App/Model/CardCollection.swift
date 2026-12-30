@@ -35,7 +35,7 @@ struct Entry: Codable, Identifiable, Equatable {
     }
 }
 
-enum PriceState { case looking, none, offline }
+enum PriceState { case looking, unlisted, offline }
 
 @MainActor @Observable
 final class CardCollection {
@@ -139,8 +139,8 @@ final class CardCollection {
                     if !found.isEmpty { $0.printings = found; $0.chosen = found.firstIndex { $0.label == old } ?? 0 }
                     $0.priced = .now
                 }
-                priceStates[id] = found.isEmpty ? PriceState.none : nil
-            } catch PriceError.notListed { priceStates[id] = PriceState.none }
+                priceStates[id] = found.isEmpty ? PriceState.unlisted : nil
+            } catch PriceError.notListed { priceStates[id] = PriceState.unlisted }
             catch { priceStates[id] = .offline }
         }
     }
@@ -180,10 +180,10 @@ final class CardCollection {
             return "\"" + safe.replacingOccurrences(of: "\"", with: "\"\"") + "\""
         }
         let head = ["Quantity", "Name", "English name", "Set", "Number", "Rarity", "Language", "Version", "Price each (\(currency))", "Price source", "Price checked"]
-        let rows = entries.map { e in
-            [String(e.quantity), e.name, e.english, e.setName, e.number, e.rarity, e.language.label, e.printing?.label ?? "",
-             value(e).map { String(format: "%.2f", locale: Locale(identifier: "en_US_POSIX"), $0) } ?? "", e.printing?.source ?? "",
-             e.priced.map { $0.formatted(.iso8601.year().month().day()) } ?? ""]
+        let rows: [[String]] = entries.map { e -> [String] in
+            let price = value(e).map { String(format: "%.2f", locale: Locale(identifier: "en_US_POSIX"), $0) } ?? ""
+            let checked = e.priced.map { $0.formatted(.iso8601.year().month().day()) } ?? ""
+            return [String(e.quantity), e.name, e.english, e.setName, e.number, e.rarity, e.language.label, e.printing?.label ?? "", price, e.printing?.source ?? "", checked]
         }
         return "\u{FEFF}" + ([head] + rows).map { $0.map(cell).joined(separator: ",") }.joined(separator: "\r\n")
     }

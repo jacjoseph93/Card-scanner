@@ -55,6 +55,7 @@ final class CardDatabase {
     let folder: NameFolder
     /// Folded printed names per card: English cards have one, Asian cards one per language.
     let folded: [[String]]
+    private let foldedEnglish: [String], foldedSets: [String]
     let byNumber: [String: [Int]]
     let byName: [String: [Int]]
     let byDex: [Int: [Int]]
@@ -68,7 +69,7 @@ final class CardDatabase {
             let f = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
             return CardSet(id: f[1], code: f[2], printed: Int(f[3]) ?? 0, date: f[4], en: f[5], ja: f[6], tw: f[7], cn: f[8], asian: f[0] == "asia")
         }
-        var cards: [Card] = [], folded: [[String]] = []
+        var cards: [Card] = [], folded: [[String]] = [], english: [String] = []
         cards.reserveCapacity(40_000); folded.reserveCapacity(40_000)
         var number: [String: [Int]] = [:], name: [String: [Int]] = [:], dex: [Int: [Int]] = [:], seen: [String: String] = [:]
         func fold(_ s: String) -> String {
@@ -81,12 +82,13 @@ final class CardDatabase {
             let card = Card(index: i, set: row, local: f[1], kind: f[2], rarity: f[3], hp: Int(f[4]) ?? 0,
                             dex: f[5].split(separator: ",").compactMap { Int($0) }, en: f[6], ja: f[7], tw: f[8], cn: f[9])
             let names = (sets[row].asian ? [card.ja, card.tw, card.cn] : [card.en]).filter { !$0.isEmpty }.map(fold)
-            cards.append(card); folded.append(names)
+            cards.append(card); folded.append(names); english.append(fold(card.en))
             number[CardNumber.normal(card.local), default: []].append(i)
             for n in Set(names) where !n.isEmpty { name[n, default: []].append(i) }
             if card.dex.count == 1 { dex[card.dex[0], default: []].append(i) }
         }
-        self.cards = cards; self.folded = folded
+        self.cards = cards; self.folded = folded; foldedEnglish = english
+        foldedSets = sets.map { folder.fold($0.en + $0.ja + $0.tw + $0.cn + $0.code) }
         byNumber = number; byName = name; byDex = dex
         var codes: [String: [Int]] = [:]
         for (i, s) in sets.enumerated() where s.code.count >= 2 { codes[s.code.uppercased(), default: []].append(i) }
@@ -125,8 +127,7 @@ final class CardDatabase {
         for i in pool {
             let card = cards[i], set = sets[card.set]
             if let total, set.printed != total { continue }
-            let english = folder.fold(card.en), names = folded[i] + [english]
-            let setText = folder.fold(set.en + set.ja + set.tw + set.cn + set.code)
+            let names = folded[i] + [foldedEnglish[i]], setText = foldedSets[card.set]
             guard words.allSatisfy({ w in names.contains { $0.contains(w) } || setText.contains(w) }) else { continue }
             let first = words.first ?? ""
             found.append((names.contains(first) ? 0 : names.contains { $0.hasPrefix(first) } ? 1 : 2, card))
@@ -141,7 +142,7 @@ enum CardNumber {
         let kept = s.lowercased().unicodeScalars.filter { ("a"..."z").contains($0) || ("0"..."9").contains($0) || $0 == "?" || $0 == "!" }
         let text = String(String.UnicodeScalarView(kept)), letters = text.prefix { !$0.isNumber }
         let digits = text.dropFirst(letters.count).drop { $0 == "0" }
-        return letters + (digits.isEmpty && text.count > letters.count ? "0" : digits)
+        return String(letters) + (digits.isEmpty && text.count > letters.count ? "0" : String(digits))
     }
 }
 

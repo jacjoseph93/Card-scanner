@@ -76,8 +76,8 @@ struct ScanView: View {
     }
 
     static func guide(in size: CGSize) -> CGRect {
-        let top = 64.0, bottom = 60.0
-        let height = max(80, min(size.height - top - bottom, size.width * 0.84 / CardGuide.ratio)), width = height * CardGuide.ratio
+        let top: CGFloat = 64, bottom: CGFloat = 60
+        let height: CGFloat = max(80, min(size.height - top - bottom, size.width * 0.84 / CardGuide.ratio)), width = height * CardGuide.ratio
         return CGRect(x: (size.width - width) / 2, y: top + (size.height - top - bottom - height) / 2, width: width, height: height)
     }
 
@@ -119,7 +119,7 @@ struct ScanView: View {
     @ViewBuilder private var panel: some View {
         Group {
             if let question = model.question {
-                QuestionPanel(question: question, database: model.database, pick: model.answer, search: { searching = .answer }, keep: model.saveUnlisted, skip: model.close)
+                QuestionPanel(question: question, database: model.database, pick: { model.answer($0) }, search: { searching = .answer }, keep: { model.saveUnlisted() }, skip: { model.close() })
             } else if let id = model.currentID, let entry = collection[id] {
                 ResultPanel(entry: entry, isNew: model.isNew) { searching = .fix }
             } else {
@@ -229,7 +229,8 @@ struct GuideShape: Shape {
 struct Corners: Shape {
     func path(in r: CGRect) -> Path {
         let arm = r.width * 0.16, c = r.width * 0.05; var p = Path()
-        for (x, y, dx, dy) in [(r.minX, r.minY, 1.0, 1.0), (r.maxX, r.minY, -1, 1), (r.maxX, r.maxY, -1, -1), (r.minX, r.maxY, 1, -1)] {
+        let ends: [(CGFloat, CGFloat, CGFloat, CGFloat)] = [(r.minX, r.minY, 1, 1), (r.maxX, r.minY, -1, 1), (r.maxX, r.maxY, -1, -1), (r.minX, r.maxY, 1, -1)]
+        for (x, y, dx, dy) in ends {
             p.move(to: CGPoint(x: x, y: y + dy * arm)); p.addLine(to: CGPoint(x: x, y: y + dy * c))
             p.addQuadCurve(to: CGPoint(x: x + dx * c, y: y), control: CGPoint(x: x, y: y)); p.addLine(to: CGPoint(x: x + dx * arm, y: y))
         }
