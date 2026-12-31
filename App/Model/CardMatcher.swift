@@ -95,6 +95,16 @@ struct CardMatcher {
     let database: CardDatabase
     var languages = ScanLanguages.all
 
+    /// When you have said which language you are scanning, that settles it, however little text was read.
+    private func script(_ read: CardRead) -> Script {
+        switch languages {
+        case .all: read.script
+        case .english: .latin
+        case .japanese: .kana
+        case .chinese: .han
+        }
+    }
+
     func match(_ read: CardRead) -> CardMatch {
         var pool = Set<Int>()
         if let n = read.number { pool.formUnion(database.byNumber[n] ?? []) }
@@ -106,16 +116,10 @@ struct CardMatcher {
         let lineChars = read.nameLines.map { Array($0.unicodeScalars) }
         for i in pool {
             let card = database.cards[i], set = database.sets[card.set]
-            switch read.script {
+            switch script(read) {
             case .latin: if set.asian { continue }
             case .kana: if card.ja.isEmpty { continue }
             case .han: if card.tw.isEmpty, card.cn.isEmpty { continue }
-            }
-            switch languages {
-            case .all: break
-            case .english: if set.asian { continue }
-            case .japanese: if card.ja.isEmpty { continue }
-            case .chinese: if card.tw.isEmpty, card.cn.isEmpty { continue }
             }
             var score = 0.0
             let name = database.folded[i].map { Self.similarity($0, read.nameLines, lineChars) }.max() ?? 0
@@ -155,7 +159,7 @@ struct CardMatcher {
     }
 
     private func language(_ card: Card?, _ read: CardRead) -> Language {
-        switch read.script {
+        switch script(read) {
         case .latin: .english
         case .kana: .japanese
         case .han: (card?.tw.isEmpty ?? false) ? .simplifiedChinese : .traditionalChinese

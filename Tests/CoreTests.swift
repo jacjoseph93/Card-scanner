@@ -131,7 +131,10 @@ final class MatchingTests: XCTestCase {
     func testScanningOneLanguageOnly() {
         let read = CardRead(lines: lines([(0.05, "ピカチュウ HP60"), (0.6, "このワザのダメージは"), (0.95, "025/165")]), database: database)
         XCTAssertEqual(CardMatcher(database: database, languages: .japanese).match(read).best?.local, "025")
-        XCTAssertNil(CardMatcher(database: database, languages: .english).match(read).best)
+        XCTAssertNotEqual(CardMatcher(database: database, languages: .english).match(read).language, .japanese)
+        let little = CardRead(lines: lines([(0.05, "HP60"), (0.5, "No.0025"), (0.95, "sv2a 025/165")]), database: database)
+        let m = CardMatcher(database: database, languages: .japanese).match(little)
+        XCTAssertEqual(m.best.map { database.set(of: $0).id }, "SV2a"); XCTAssertEqual(m.language, .japanese)
     }
 
     func testOtherTextIsNotACard() {

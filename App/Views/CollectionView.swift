@@ -50,11 +50,15 @@ struct CollectionView: View {
     private static func inOrder(_ a: Entry, _ b: Entry) -> Bool { a.number.localizedStandardCompare(b.number) == .orderedAscending }
 
     private func albums(_ list: [Entry], by browse: Browse) -> [Album] {
-        Dictionary(grouping: list) { browse == .sets ? $0.setKey : $0.series }.map { key, entries in
-            Album(id: key, name: browse == .sets ? entries[0].setName : key, series: entries[0].series, date: entries.map(\.released).max() ?? "",
-                  entries: entries.sorted { $0.released != $1.released ? $0.released > $1.released : Self.inOrder($0, $1) }, sets: Set(entries.map(\.setKey)).count)
+        let groups: [String: [Entry]] = Dictionary(grouping: list) { (e: Entry) -> String in browse == .sets ? e.setKey : e.series }
+        var albums: [Album] = []
+        for (key, entries) in groups {
+            let ordered: [Entry] = entries.sorted { a, b in a.released != b.released ? a.released > b.released : Self.inOrder(a, b) }
+            let newest: String = entries.map(\.released).max() ?? ""
+            let setCount: Int = Set(entries.map(\.setKey)).count
+            albums.append(Album(id: key, name: browse == .sets ? entries[0].setName : key, series: entries[0].series, date: newest, entries: ordered, sets: setCount))
         }
-        .sorted { $0.date != $1.date ? $0.date > $1.date : $0.name < $1.name }
+        return albums.sorted { a, b in a.date != b.date ? a.date > b.date : a.name < b.name }
     }
 
     private func cards(_ list: [Entry]) -> String { let n = list.reduce(0) { $0 + $1.quantity }; return "\(n) card\(n == 1 ? "" : "s")" }
@@ -119,7 +123,7 @@ struct CollectionView: View {
                         .foregroundStyle(Theme.soft).frame(maxWidth: .infinity).padding(.vertical, 30)
                 } else {
                     CoverFlow(items: groups.isEmpty ? list.map { item($0) } : groups.map { item($0) }) { tapped in
-                        if groups.isEmpty { play(list, tapped.id) } else { path.append(browse == .sets ? .set(tapped.id) : .series(tapped.id)) }
+                        if groups.isEmpty { play(list, tapped.id) } else { path.append(browse == .sets ? Route.set(tapped.id) : Route.series(tapped.id)) }
                     }
                     .padding(.horizontal, -16)
                 }

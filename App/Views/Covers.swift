@@ -81,11 +81,12 @@ struct CoverFlow: View {
         VStack(spacing: 0) {
             GeometryReader { space in
                 let width = min(space.size.width * 0.46, 240), margin = max(0, (space.size.width - step) / 2)
-                ZStack(alignment: .top) {
+                // The first layout pass can offer no width at all, and the sums below need some.
+                if width > 20 { ZStack(alignment: .top) {
                     RadialGradient(colors: [Theme.purple.opacity(0.5), Theme.purple.opacity(0.16), .clear], center: UnitPoint(x: 0.5, y: 0.42), startRadius: 10, endRadius: space.size.width * 0.62)
                     FlowStage(items: items, position: position, fan: fan, width: width, room: space.size.width).padding(.top, 14)
                     strip(margin: margin, width: width, room: space.size.width)
-                }
+                } }
             }
             .aspectRatio(1.07, contentMode: .fit)
             if items.indices.contains(index) { caption(items[index]).padding(.top, -18) }
