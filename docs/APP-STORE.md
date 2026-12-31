@@ -1,4 +1,4 @@
-# Getting Card Scanner onto the App Store
+# Getting Jazka onto the App Store
 
 You don't need a Mac. GitHub builds the app, and the rest happens in a web browser.
 
@@ -8,7 +8,7 @@ Enrol at https://developer.apple.com/programs. It is a paid yearly membership in
 
 ## 2. Register the app
 
-1. At https://developer.apple.com/account/resources/identifiers add an **App ID** with the bundle ID `com.jacjoseph.cardscanner`.
+1. At https://developer.apple.com/account/resources/identifiers add an **App ID** with the bundle ID `com.jacjoseph.jazka`.
 2. At https://appstoreconnect.apple.com choose **Apps, +, New App**. Pick iOS and that bundle ID.
 3. Choose a name. Leave "Pokémon" out of the name and the icon: it is someone else's trademark, and Apple rejects apps for it. You can say in the description that the app reads Pokémon cards.
 

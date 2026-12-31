@@ -17,7 +17,13 @@ enum PriceError: Error { case notListed, offline }
 struct PriceService {
     var session = URLSession.shared
 
+    /// Asian printings share one record, but it is not always filed under every language, so Chinese falls back to Japanese.
     func printings(id: String, language: Language) async throws -> [Printing] {
+        do { return try await fetch(id: id, language: language) }
+        catch PriceError.notListed where language == .traditionalChinese || language == .simplifiedChinese { return try await fetch(id: id, language: .japanese) }
+    }
+
+    private func fetch(id: String, language: Language) async throws -> [Printing] {
         guard let path = id.addingPercentEncoding(withAllowedCharacters: .alphanumerics.union(CharacterSet(charactersIn: "-._"))),
               let url = URL(string: "https://api.tcgdex.net/v2/\(language.rawValue)/cards/\(path)") else { throw PriceError.notListed }
         var request = URLRequest(url: url, timeoutInterval: 15)

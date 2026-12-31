@@ -1,370 +1,595 @@
-en	base1	BS	102	1999-01-09	Base Set			
-en	base4	B2	130	2000-02-24	Base Set 2			
-en	base3	FO	62	1999-10-10	Fossil			
-en	base2	JU	64	1999-06-16	Jungle			
-en	base5	RO	82	2000-04-24	Team Rocket			
-en	basep	PR	53	1999-07-01	Wizards Black Star Promos			
-en	bwp	BWP	101	2011-04-26	BW Black Star Promos			
-en	bw1	BLW	114	2011-04-25	Black & White			
-en	bw7	BCR	149	2012-11-07	Boundaries Crossed			
-en	bw5	DEX	108	2012-05-09	Dark Explorers			
-en	dv1	DRV	20	2012-10-05	Dragon Vault			
-en	bw6	DRX	124	2012-08-15	Dragons Exalted			
-en	bw2	EP	98	2011-08-31	Emerging Powers			
-en	bw11	LTR	113	2013-11-06	Legendary Treasures			
-en	bw4	NXD	99	2012-02-08	Next Destinies			
-en	bw3	NVI	101	2011-11-16	Noble Victories			
-en	bw10	PLB	101	2013-08-14	Plasma Blast			
-en	bw9	PLF	116	2013-05-08	Plasma Freeze			
-en	bw8	PLS	135	2013-02-06	Plasma Storm			
-en	col1	COL	95	2011-02-09	Call of Legends			
-en	dpp	PR-DPP	56	2007-05-01	DP Black Star Promos			
-en	dp1	DP	130	2007-05-01	Diamond & Pearl			
-en	dp4	GE	106	2008-02-01	Great Encounters			
-en	dp6	LA	146	2008-08-01	Legends Awakened			
-en	dp5	MD	100	2008-05-01	Majestic Dawn			
-en	dp2	MT	123	2007-08-01	Mysterious Treasures			
-en	dp3	SW	132	2007-11-01	Secret Wonders			
-en	dp7	SF	100	2008-11-01	Stormfront			
-en	ecard2	AQ	147	2003-01-15	Aquapolis			
-en	bog		9	2002-12-01	Best of game			
-en	ecard1	EX	165	2002-09-15	Expedition Base Set			
-en	ecard3	SK	144	2003-05-12	Skyridge			
-en	ex14	CG	100	2006-08-30	Crystal Guardians			
-en	ex11	DS	113	2005-10-31	Delta Species			
-en	ex8	DX	107	2005-02-01	Deoxys			
-en	ex3	DR	97	2003-11-24	Dragon			
-en	ex15	DF	101	2006-11-08	Dragon Frontiers			
-en	ex9	EM	106	2005-05-09	Emerald			
-en	ex6	RG	112	2004-09-01	FireRed & LeafGreen			
-en	ex5	HL	101	2004-06-01	Hidden Legends			
-en	ex13	HP	110	2006-05-03	Holon Phantoms			
-en	ex12	LM	92	2006-02-13	Legend Maker			
-en	ex5.5		5	2004-07-01	Poké Card Creator Pack			
-en	ex16	PK	108	2007-02-17	Power Keepers			
-en	ex1	RS	109	2003-07-01	Ruby & Sapphire			
-en	ex2	SS	100	2003-09-18	Sandstorm			
-en	ex4	MA	95	2004-03-01	Team Magma vs Team Aqua			
-en	ex7	TR	109	2004-11-01	Team Rocket Returns			
-en	ex10	UF	115	2005-08-22	Unseen Forces			
-en	exu		28	2005-08-22	Unseen Forces Unown Collection			
-en	gym2	G2	132	2000-10-16	Gym Challenge			
-en	gym1	G1	132	2000-08-14	Gym Heroes			
-en	hgssp	PR-HS	25	2010-02-11	HGSS Black Star Promos			
-en	hgss1	HS	123	2010-02-10	HeartGold SoulSilver			
-en	hgss4	TRI	102	2010-11-03	Triumphant			
-en	hgss3	UND	90	2010-08-18	Undaunted			
-en	hgss2	UL	95	2010-05-12	Unleashed			
-en	lc	LC	110	2002-05-24	Legendary Collection			
-en	2011bw	MCD11	12	2011-06-17	McDonald's Collection 2011			
-en	2012bw	MCD12	12	2012-06-15	McDonald's Collection 2012			
-en	2014xy	MCD14	12	2014-05-23	McDonald's Collection 2014			
-en	2015xy	MCD15	12	2015-11-27	McDonald's Collection 2015			
-en	2016xy	MCD16	12	2016-08-20	McDonald's Collection 2016			
-en	2017sm	MCD17	12	2017-08-03	McDonald's Collection 2017			
-en	2018sm	MCD18	12	2018-10-19	McDonald's Collection 2018			
-en	2019sm	MCD19	12	2019-10-15	McDonald's Collection 2019			
-en	2021swsh	MCD21	25	2021-02-09	McDonald's Collection 2021			
-en	2022swsh	MCD22	15	2022-08-03	McDonald's Collection 2022			
-en	2023sv	MCD23	15	2023-08-01	McDonald's Collection 2023			
-en	2024sv	MCD24	15	2024-12-04	McDonald's Collection 2024			
-en	30th	30C	128	2026-09-16	30th Celebration			
-en	30th-c	30C	30	2026-09-16	30th Classic Collection			
-en	me02.5	ASC	217	2026-01-30	Ascended Heroes			
-en	me04	CRI	86	2026-05-22	Chaos Rising			
-en	me06	DLR	103	2026-11-06	Delta Reign			
-en	mep	MEP	0	2025-09-26	MEP Black Star Promos			
-en	me01	MEG	132	2025-09-26	Mega Evolution			
-en	mee	MEE	16	2025-09-25	Mega Evolution Energy			
-en	me03	POR	88	2026-03-27	Perfect Order			
-en	me02	PFL	94	2025-11-14	Phantasmal Flames			
-en	me05	PBL	84	2026-07-17	Pitch Black			
-en	miscp		1	1996-01-01	Miscellaneous Promos			
-en	neo4	N4	105	2002-02-28	Neo Destiny			
-en	neo2	N2	75	2001-06-01	Neo Discovery			
-en	neo1	N1	111	2000-12-16	Neo Genesis			
-en	neo3	N3	64	2001-09-21	Neo Revelation			
-en	si1	SI	18	2001-07-31	Southern Islands			
-en	np	PR-NP	40	2003-10-01	Nintendo Black Star Promos			
-en	pop1	P1	17	2004-09-01	POP Series 1			
-en	pop2	P2	17	2005-08-01	POP Series 2			
-en	pop3	P3	17	2006-04-01	POP Series 3			
-en	pop4	P4	17	2006-08-01	POP Series 4			
-en	pop5	P5	17	2007-03-01	POP Series 5			
-en	pop6	P6	17	2007-09-01	POP Series 6			
-en	pop7	P7	17	2008-03-01	POP Series 7			
-en	pop8	P8	17	2008-09-01	POP Series 8			
-en	pop9	P9	17	2009-03-01	POP Series 9			
-en	pl4	AR	99	2009-11-04	Arceus			
-en	pl1	PL	127	2009-02-11	Platinum			
-en	ru1	RM	16	2009-12-02	Pokémon Rumble			
-en	pl2	RR	111	2009-05-16	Rising Rivals			
-en	pl3	SV	147	2009-08-19	Supreme Victors			
-en	sv03.5	MEW	165	2023-09-22	151			
-en	sv10.5b	BLK	86	2025-07-17	Black Bolt			
-en	sv10	DRI	182	2025-05-30	Destined Rivals			
-en	sv09	JTG	159	2025-03-28	Journey Together			
-en	mfb	MFB	48	2023-09-29	My First Battle			
-en	sv03	OBF	197	2023-08-11	Obsidian Flames			
-en	sv02	PAL	193	2023-06-09	Paldea Evolved			
-en	sv04.5	PAF	91	2024-01-26	Paldean Fates			
-en	sv04	PAR	182	2023-11-03	Paradox Rift			
-en	sv08.5	PRE	131	2025-01-17	Prismatic Evolutions			
-en	svp	SVP	225	2023-03-31	SVP Black Star Promos			
-en	sv01	SVI	198	2023-03-31	Scarlet & Violet			
-en	sve	SVE	24	2023-03-31	Scarlet & Violet Energy			
-en	sv06.5	SFA	64	2024-08-02	Shrouded Fable			
-en	sv07	SCR	142	2024-09-13	Stellar Crown			
-en	sv08	SSP	191	2024-11-08	Surging Sparks			
-en	sv05	TEF	162	2024-03-22	Temporal Forces			
-en	sv06	TWM	167	2024-05-24	Twilight Masquerade			
-en	sv10.5w	WHT	86	2025-07-17	White Flare			
-en	sm3	BUS	147	2017-08-04	Burning Shadows			
-en	sm7	CES	168	2018-08-03	Celestial Storm			
-en	sm12	CEC	236	2019-11-01	Cosmic Eclipse			
-en	sm4	CIN	111	2017-11-03	Crimson Invasion			
-en	det1	DET	18	2019-03-29	Detective Pikachu			
-en	sm7.5	DRM	70	2018-09-07	Dragon Majesty			
-en	sm6	FLI	131	2018-05-04	Forbidden Light			
-en	sm2	GRI	145	2017-05-05	Guardians Rising			
-en	sm115	HIF	68	2019-08-23	Hidden Fates			
-en	sma		94	2019-08-23	Hidden Fates Shiny Vault			
-en	sm8	LOT	214	2018-11-02	Lost Thunder			
-en	smp	SMP	248	2017-02-03	SM Black Star Promos			
-en	sm3.5	SLG	73	2017-10-06	Shining Legends			
-en	sm1	SUM	149	2017-02-03	Sun & Moon			
-en	sm9	TEU	181	2019-01-31	Team Up			
-en	sm5	UPR	156	2018-02-02	Ultra Prism			
-en	sm10	UNB	214	2019-05-03	Unbroken Bonds			
-en	sm11	UNM	236	2019-08-02	Unified Minds			
-en	swsh10	ASR	189	2022-05-27	Astral Radiance			
-en	swsh10tg	ASR:TG	30	2022-05-27	Astral Radiance Trainer Gallery			
-en	swsh5	BST	163	2021-03-19	Battle Styles			
-en	swsh9	BRS	172	2022-02-25	Brilliant Stars			
-en	swsh9tg	BRS:TG	30	2022-02-25	Brilliant Stars Trainer Gallery			
-en	cel25	CEL	25	2021-10-08	Celebrations			
-en	cel25cc	CEL:CC	25	2021-10-08	Celebrations Classic Collection			
-en	swsh3.5	CPA	73	2020-09-25	Champion's Path			
-en	swsh6	CRE	198	2021-06-18	Chilling Reign			
-en	swsh12.5	CRZ	159	2023-01-20	Crown Zenith			
-en	swsh12.5gg	CRZ:GG	70	2023-01-20	Crown Zenith Galarian Gallery			
-en	swsh3	DAA	189	2020-08-14	Darkness Ablaze			
-en	swsh7	EVS	203	2021-08-27	Evolving Skies			
-en	swsh8	FST	264	2021-11-12	Fusion Strike			
-en	swsh11	LOR	196	2022-09-09	Lost Origin			
-en	swsh11tg	LOR:TG	30	2022-09-09	Lost Origin Trainer Gallery			
-en	fut2020	FUT20	5	2020-09-11	Pokémon Futsal 2020			
-en	swsh10.5	PGO	78	2022-07-01	Pokémon GO			
-en	swsh2	RCL	192	2020-05-01	Rebel Clash			
-en	swshp		307	2019-11-15	SWSH Black Star Promos			
-en	swsh4.5	SHF	72	2021-02-19	Shining Fates			
-en	swsh4.5sv	SHF:SV	122	2021-02-19	Shining Fates Shiny Vault			
-en	swsh12	SIT	195	2022-11-11	Silver Tempest			
-en	swsh12tg	SIT:TG	30	2022-11-11	Silver Tempest Trainer Gallery			
-en	swsh1	SSH	202	2020-02-07	Sword & Shield			
-en	swsh4	VIV	185	2020-11-13	Vivid Voltage			
-en	tk-bw-e	TK5E	30	2011-09-01	BW trainer Kit (Excadrill)			
-en	tk-bw-z	TK5Z	30	2011-09-01	BW trainer Kit (Zoroark)			
-en	tk-dp-l	TK3L	11	2007-09-01	DP trainer Kit (Lucario)			
-en	tk-dp-m	TK3M	12	2007-09-01	DP trainer Kit (Manaphy)			
-en	tk-ex-latia	TK1A	10	2004-07-01	EX trainer Kit (Latias)			
-en	tk-ex-latio	TK1O	10	2004-07-01	EX trainer Kit (Latios)			
-en	tk-ex-m	TK2M	12	2006-03-01	EX trainer Kit 2 (Minun)			
-en	tk-ex-p	TK2P	12	2006-03-01	EX trainer Kit 2 (Plusle)			
-en	tk-hs-g	TK4G	30	2010-05-01	HS trainer Kit (Gyarados)			
-en	tk-hs-r	TK4R	30	2010-05-01	HS trainer Kit (Raichu)			
-en	tk-sm-r	TK10A	30	2017-04-21	SM trainer Kit (Alolan Raichu)			
-en	tk-sm-l	TK10L	30	2017-04-21	SM trainer Kit (Lycanroc)			
-en	tk-xy-b	TK7A	30	2014-11-01	XY trainer Kit (Bisharp)			
-en	tk-xy-latia	TK8A	30	2015-04-29	XY trainer Kit (Latias)			
-en	tk-xy-latio	TK8O	30	2015-04-29	XY trainer Kit (Latios)			
-en	tk-xy-n	TK6N	30	2014-03-12	XY trainer Kit (Noivern)			
-en	tk-xy-p	TK9P	30	2016-04-27	XY trainer Kit (Pikachu Libre)			
-en	tk-xy-su	TK9S	30	2016-04-27	XY trainer Kit (Suicune)			
-en	tk-xy-sy	TK6S	30	2014-03-12	XY trainer Kit (Sylveon)			
-en	tk-xy-w	TK7B	30	2014-11-01	XY trainer Kit (Wigglytuff)			
-en	xy7	AOR	98	2015-08-12	Ancient Origins			
-en	xy9	BKP	122	2016-02-03	BREAKpoint			
-en	xy8	BKT	162	2015-11-04	BREAKthrough			
-en	dc1	DCR	34	2015-03-25	Double Crisis			
-en	xy12	EVO	108	2016-11-02	Evolutions			
-en	xy10	FCO	124	2016-05-02	Fates Collide			
-en	xy2	FLF	106	2014-05-07	Flashfire			
-en	xy3	FFI	111	2014-08-13	Furious Fists			
-en	g1	GEN	83	2016-02-22	Generations			
-en	xy0	KSS	39	2013-11-08	Kalos Starter Set			
-en	xy4	PHF	119	2014-11-05	Phantom Forces			
-en	xy5	PRC	160	2015-02-04	Primal Clash			
-en	xy6	ROS	108	2015-05-06	Roaring Skies			
-en	xy11	STS	114	2016-08-03	Steam Siege			
-en	xy1	XY	146	2014-02-05	XY			
-en	xyp	XYP	211	2013-10-12	XY Black Star Promos			
-en	xya		6	2014-02-05	Yellow A Alternate			
-asia	ADV1	ADV1	55	2003-01-31		拡張パック		
-asia	BW8a	BW8a	51	2012-12-14		ラセンフォース		
-asia	M-P	M-P	0	2025-07-28		メガ プロモカード		
-asia	M1L	M1L	63	2025-08-01		メガブレイブ		
-asia	M1S	M1S	63	2025-08-01		メガシンフォニア		
-asia	M2	M2	80	2025-09-26		インフェルノX		
-asia	M2a	M2a	193	2025-11-28		MEGAドリームex		
-asia	M3	M3	80	2026-01-23		ムニキスゼロ		
-asia	M4	M4	83	2026-03-13		ニンジャスピナー		
-asia	M5	M5	81	2026-05-22		アビスアイ		
-asia	M6	M6	76	2026-07-31		ストームエメラルダ		
-asia	M6a	M6a	103	2026-09-16		30th CELEBRATION		
-asia	MBG	MBG	21	2025-09-05		スターターセットMEGA メガゲンガーex		
-asia	MC	MC	742	2025-12-19		スタートデッキ100 バトルコレクション		
-asia	MF	MF	40	2026-09-16		30th CELEBRATION プレミアムデッキセット エーフィ・ブラッキー		
-asia	PCG1	PCG1	82	2004-04-09		伝説の飛翔		
-asia	PCG2	PCG2	82	2004-07-01		蒼空の激突		
-asia	PCG3	PCG3	84	2004-10-15		ロケット団の逆襲		
-asia	PCG4	PCG4	106	2005-04-08		金の空、銀の海		
-asia	PCG5	PCG5	86	2005-06-30		まぼろしの森		
-asia	PCG6	PCG6	86	2005-10-28		ホロンの研究塔		
-asia	PCG7	PCG7	52	2006-01-27		ホロンの幻影		
-asia	PCG8	PCG8	75	2006-03-10		きせきの結晶		
-asia	PCG9	PCG9	68	2006-06-29		さいはての攻防		
-asia	PMCG1	PMCG1	102	1996-10-20		拡張パック		
-asia	PMCG2	PMCG2	48	1997-03-05		ポケモンジャングル		
-asia	PMCG3	PMCG3	48	1997-06-21		化石の秘密		
-asia	PMCG4	PMCG4	65	1997-11-21		ロケット団		
-asia	PMCG5	PMCG5	96	1998-10-24		リーダーズスタジアム		
-asia	PMCG6	PMCG6	98	1999-06-25		闇からの挑戦		
-asia	S10D	S10D	67	2022-04-08		タイムゲイザー	時間觀察者	
-asia	S10P	S10P	67	2022-04-08		スペースジャグラー	空間魔術師	
-asia	S10a	S10a	71	2022-05-13		ダークファンタズマ	黑暗亡靈	
-asia	S10b	S10b	71	2022-06-17		Pokémon GO	Pokémon GO	
-asia	S11	S11	100	2022-07-15		ロストアビス	三連音爆	
-asia	S11a	S11a	68	2022-09-02		白熱のアルカナ	白熱奧祕	
-asia	S12	S12	98	2022-10-21		パラダイムトリガー	思維激盪	
-asia	S12a	S12a	172	2022-12-02		VSTARユニバース	天地萬物VSTAR	
-asia	S4	S4	100	2020-09-18		仰天のボルテッカー	驚天伏特攻擊	
-asia	S4a	S4a	190	2020-11-20		シャイニースターV	閃色明星V	
-asia	S5I	S5I	70	2021-01-22		一撃マスター	一撃大師	
-asia	S5R	S5R	70	2021-01-22		連撃マスター	連撃大師	
-asia	S5a	S5a	70	2021-03-19		双璧のファイター	雙璧戰士	
-asia	S6H	S6H	70	2021-04-23		白銀のランス	銀白戰槍	
-asia	S6K	S6K	70	2021-04-23		漆黒のガイスト	漆黑幽魂	
-asia	S6a	S6a	69	2021-05-28		イーブイヒーローズ	伊布英雄	
-asia	S7D	S7D	67	2021-07-09		摩天パーフェクト	摩天巔峰	
-asia	S7R	S7R	67	2021-07-09		蒼空ストリーム	蒼空烈流	
-asia	S8	S8	100	2021-09-24		フュージョンアーツ	匯流藝術	
-asia	S8a	S8a	28	2021-10-22		25th アニバーサリーコレクション	25週年收藏款	
-asia	S8b	S8b	184	2021-12-03		VMAXクライマックス	VMAX絕群壓軸	
-asia	S9	S9	100	2022-01-14		スターバース	星星誕生	
-asia	S9a	S9a	67	2022-02-25		バトルリージョン	對戰地區	
-asia	SC1D	SC1D	164	2020-06-19			劍&盾	
-asia	SC1a	SC1a	154	2020-06-19			劍&盾 SET A	
-asia	SC1b	SC1b	153	2020-06-19			劍&盾 SET B	
-asia	SC2D	SC2D	157	2020-08-21			無極力量	
-asia	SC2a	SC2a	145	2020-08-21			無極力量 SET A	
-asia	SC2b	SC2b	144	2020-08-21			無極力量 SET B	
-asia	SCA	SCA	135	2020-11-27			搭檔	
-asia	SCB	SCB	156	2021-01-29			挑戰	
-asia	SCC	SCC	172	2021-06-11			進化	
-asia	SCD	SCD	159	2021-10-01			強大	
-asia	SDL	SDL	21	2022-11-04			噴火龍	
-asia	SDM	SDM	22	2022-11-04			超夢	
-asia	SDP	SDP	22	2022-11-04			皮卡丘	
-asia	SH	SH	38	2021-06-28			寶可夢卡牌家庭組合	
-asia	SI	SI	414	2022-02-18			初階牌組100	
-asia	SJ	SJ	28	2022-01-28			藏瑪然特VS無極汰那	
-asia	SK	SK	30	2022-01-28			頂級訓練家收藏箱 VSTAR	
-asia	SLD	SLD	20	2022-03-11			起始組合VSTAR 達克萊伊	
-asia	SLL	SLL	21	2022-03-11			起始組合VSTAR 路卡利歐	
-asia	SN	SN	24	2022-10-02			初階牌組100 特別版	
-asia	SP5	SP5	0	2021-08-27			強大	
-asia	SP6	SP6	6	2022-08-26			VSTAR特別組合	
-asia	SPD	SPD	20	2022-08-26			VSTAR&VMAX 高級牌組 代歐奇希斯	
-asia	SPZ	SPZ	20	2022-08-26			VSTAR&VMAX 高級牌組 捷拉奧拉	
-asia	CSMPiC	CSMPiC	24	2023-04-15				对战派对组合 奖励包
-asia	SM10	SM10	95	2019-03-01		ダブルブレイズ		
-asia	SM10a	SM10a	54	2019-04-05		ジージーエンド		
-asia	SM10b	SM10b	54	2019-04-26		スカイレジェンド		
-asia	SM11	SM11	94	2019-05-31		ミラクルツイン		
-asia	SM11a	SM11a	64	2019-07-05		リミックスバウト		
-asia	SM11b	SM11b	49	2019-08-02		ドリームリーグ		
-asia	SM12	SM12	95	2019-09-06		オルタージェネシス		
-asia	SM12a	SM12a	173	2019-10-04		TAG TEAM GX タッグオールスターズ		
-asia	SM1M	SM1M	60	2016-12-09		コレクションムーン		
-asia	SM1S	SM1S	60	2016-12-09		コレクションサン		
-asia	SM1p	SM1p	51	2017-01-27		サン＆ムーン		
-asia	SM2K	SM2K	50	2017-03-17		キミを待つ島々		
-asia	SM2L	SM2L	50	2017-03-17		アローラの月光		
-asia	SM2p	SM2p	49	2017-04-21		新たなる試練の向こう		
-asia	SM3H	SM3H	51	2017-06-16		闘う虹を見たか		
-asia	SM3N	SM3N	51	2017-06-16		光を喰らう闇		
-asia	SM3p	SM3p	72	2017-07-15		ひかる伝説		
-asia	SM4A	SM4A	50	2017-09-15		超次元の暴獣		
-asia	SM4S	SM4S	50	2017-09-15		覚醒の勇者		
-asia	SM4p	SM4p	114	2017-10-20		GXバトルブースト		
-asia	SM5M	SM5M	66	2017-12-08		ウルトラムーン		
-asia	SM5S	SM5S	66	2017-12-08		ウルトラサン		
-asia	SM5p	SM5p	50	2018-01-19		ウルトラフォース		
-asia	SM6	SM6	94	2018-03-02		禁断の光		
-asia	SM6a	SM6a	53	2018-04-06		ドラゴンストーム		
-asia	SM6b	SM6b	66	2018-05-30		チャンピオンロード		
-asia	SM7	SM7	96	2018-06-01		裂空のカリスマ		
-asia	SM7a	SM7a	50	2018-08-03		迅雷スパーク		
-asia	SM7b	SM7b	50	2018-08-03		フェアリーライズ		
-asia	SM8	SM8	95	2018-09-07		超爆インパクト		
-asia	SM8a	SM8a	52	2018-10-05		ダークオーダー		
-asia	SM8b	SM8b	150	2018-10-05		GXウルトラシャイニー		
-asia	SM9	SM9	95	2018-12-07		タッグボルト		
-asia	SM9a	SM9a	55	2019-01-11		ナイトユニゾン		
-asia	SM9b	SM9b	54	2019-02-01		フルメタルウォール		
-asia	SV-P	SV-P	0	2022-11-29		スカーレット&バイオレット プロモカード	特典卡 朱&紫	
-asia	SV10	SV10	98	2025-04-18		ロケット団の栄光	火箭隊的榮耀	火箭隊的榮耀
-asia	SV11B	SV11B	86	2025-06-06		ブラックボルト		
-asia	SV11W	SV11W	86	2025-06-06		ホワイトフレア		
-asia	SV1S	SV1S	78	2023-01-20		スカーレットex	朱ex	
-asia	SV1V	SV1V	78	2023-01-20		バイオレットex	紫ex	
-asia	SV1a	SV1a	73	2023-03-10		トリプレットビート	三連音爆	
-asia	SV2D	SV2D	71	2023-04-14		クレイバースト	碟旋暴擊	
-asia	SV2P	SV2P	71	2023-04-14		スノーハザード	冰雪險境	
-asia	SV2a	SV2a	165	2023-06-16		ポケモンカード151	寶可夢卡牌151	
-asia	SV3	SV3	108	2023-07-28		黒炎の支配者	黯焰支配者	
-asia	SV3a	SV3a	62	2023-09-22		レイジングサーフ	激狂駭浪	
-asia	SV4K	SV4K	66	2023-10-27		古代の咆哮	古代咆哮	
-asia	SV4M	SV4M	66	2023-10-27		未来の一閃	未來閃光	
-asia	SV4a	SV4a	190	2023-12-01		シャイニートレジャーex	閃色寶藏ex	
-asia	SV5K	SV5K	71	2024-01-26		ワイルドフォース	狂野之力	
-asia	SV5M	SV5M	71	2024-01-26		サイバージャッジ	異度審判	
-asia	SV5a	SV5a	66	2024-03-22		クリムゾンヘイズ	緋紅薄霧	
-asia	SV6	SV6	101	2024-04-26		変幻の仮面	變幻假面	
-asia	SV6a	SV6a	64	2024-06-07		ナイトワンダラー	黑夜漫遊者	
-asia	SV7	SV7	102	2024-07-19		ステラミラクル	星晶奇跡	星晶奇跡
-asia	SV7a	SV7a	64	2024-09-13		楽園ドラゴーナ	樂園騰龍	樂園騰龍
-asia	SV8	SV8	106	2024-10-18		超電ブレイカー	超電突圍	超電突圍
-asia	SV8a	SV8a	187	2024-12-06		テラスタルフェスex	太晶慶典ex	太晶慶典ex
-asia	SV9	SV9	100	2025-01-24		バトルパートナーズ	對戰搭檔	對戰搭檔
-asia	SV9a	SV9a	63	2025-03-14		熱風のアリーナ	熱風競技場	熱風競技場
-asia	SVAL	SVAL	21	2023-08-11			起始組合ex 呆火鱷&電龍 ex	
-asia	SVAM	SVAM	23	2023-08-11			起始組合ex 新葉喵&路卡利歐 ex	
-asia	SVAW	SVAW	23	2023-08-11			起始組合ex 潤水鴨&謎擬Ｑ ex	
-asia	SVB	SVB	28	2023-03-03			頂級訓練家收藏箱ex	
-asia	SVC	SVC	21	2023-04-28			皮卡丘特別組合	
-asia	SVD	SVD	139	2023-07-21			ex初階牌組	
-asia	SVEL	SVEL	20	2023-09-29			骨紋巨聲鱷ex	
-asia	SVEM	SVEM	20	2023-09-29			超夢ex	
-asia	SVF	SVF	38	2023-08-11			黯焰支配者	
-asia	SVHK	SVHK	22	2024-02-02			未來密勒頓ex	
-asia	SVHM	SVHM	22	2024-02-02			閃色寶藏ex	
-asia	SVK	SVK	44	2024-07-19		デッキビルドBOX ステラミラクル		
-asia	SVLN	SVLN	22	2024-08-30		スターターセット テラスタイプ：ステラ ニンフィアex		
-asia	SVLS	SVLS	22	2024-08-30		スターターセット テラスタイプ：ステラ ソウブレイズex		
-asia	SVP1	SVP1	7	2023-06-02			ex特別組合	
-asia	WCS23	WCS23	30	2023-07-28		ポケモンワールドチャンピオンシップス2023横浜 記念デッキ「ピカチュウ」		
-asia	VS1	VS1	141	2001-07-19		ポケモンカード★VS		
-asia	CP1	CP1	34	2015-01-30		マグマ団VSアクア団 ダブルクライシス		
-asia	CP2	CP2	27	2015-07-18		伝説キラコレクション		
-asia	E1	E1	128	2001-12-01		基本拡張パック		
-asia	E2	E2	92	2002-03-08		地図にない町		
-asia	E3	E3	87	2002-05-24		海からの風		
-asia	E4	E4	88	2002-08-23		裂けた大地		
-asia	E5	E5	88	2002-10-04		神秘なる山		
-asia	neo1	neo1	96	2000-02-04		金、銀、新世界へ...		
-asia	neo2	neo2	56	2000-07-07		遺跡をこえて...		
-asia	neo3	neo3	57	2000-11-23		めざめる伝説		
-asia	neo4	neo4	113	2001-04-20		闇、そして光へ...		
-asia	web1	web1	48	2001-10-20		ポケモンカード★web		
+en	base1	BS	102	1999-01-09	Base Set				Base
+en	base4	B2	130	2000-02-24	Base Set 2				Base
+en	base3	FO	62	1999-10-10	Fossil				Base
+en	base2	JU	64	1999-06-16	Jungle				Base
+en	base5	RO	82	2000-04-24	Team Rocket				Base
+en	basep	PR	53	1999-07-01	Wizards Black Star Promos				Base
+en	bwp	BWP	101	2011-04-26	BW Black Star Promos				Black & White
+en	bw1	BLW	114	2011-04-25	Black & White				Black & White
+en	bw7	BCR	149	2012-11-07	Boundaries Crossed				Black & White
+en	bw5	DEX	108	2012-05-09	Dark Explorers				Black & White
+en	dv1	DRV	20	2012-10-05	Dragon Vault				Black & White
+en	bw6	DRX	124	2012-08-15	Dragons Exalted				Black & White
+en	bw2	EP	98	2011-08-31	Emerging Powers				Black & White
+en	bw11	LTR	113	2013-11-06	Legendary Treasures				Black & White
+en	bw4	NXD	99	2012-02-08	Next Destinies				Black & White
+en	bw3	NVI	101	2011-11-16	Noble Victories				Black & White
+en	bw10	PLB	101	2013-08-14	Plasma Blast				Black & White
+en	bw9	PLF	116	2013-05-08	Plasma Freeze				Black & White
+en	bw8	PLS	135	2013-02-06	Plasma Storm				Black & White
+en	col1	COL	95	2011-02-09	Call of Legends				Call of Legends
+en	dpp	PR-DPP	56	2007-05-01	DP Black Star Promos				Diamond & Pearl
+en	dp1	DP	130	2007-05-01	Diamond & Pearl				Diamond & Pearl
+en	dp4	GE	106	2008-02-01	Great Encounters				Diamond & Pearl
+en	dp6	LA	146	2008-08-01	Legends Awakened				Diamond & Pearl
+en	dp5	MD	100	2008-05-01	Majestic Dawn				Diamond & Pearl
+en	dp2	MT	123	2007-08-01	Mysterious Treasures				Diamond & Pearl
+en	dp3	SW	132	2007-11-01	Secret Wonders				Diamond & Pearl
+en	dp7	SF	100	2008-11-01	Stormfront				Diamond & Pearl
+en	ecard2	AQ	147	2003-01-15	Aquapolis				E-Card
+en	bog		9	2002-12-01	Best of game				E-Card
+en	ecard1	EX	165	2002-09-15	Expedition Base Set				E-Card
+en	ecard3	SK	144	2003-05-12	Skyridge				E-Card
+en	ex14	CG	100	2006-08-30	Crystal Guardians				EX
+en	ex11	DS	113	2005-10-31	Delta Species				EX
+en	ex8	DX	107	2005-02-01	Deoxys				EX
+en	ex3	DR	97	2003-11-24	Dragon				EX
+en	ex15	DF	101	2006-11-08	Dragon Frontiers				EX
+en	ex9	EM	106	2005-05-09	Emerald				EX
+en	ex6	RG	112	2004-09-01	FireRed & LeafGreen				EX
+en	ex5	HL	101	2004-06-01	Hidden Legends				EX
+en	ex13	HP	110	2006-05-03	Holon Phantoms				EX
+en	ex12	LM	92	2006-02-13	Legend Maker				EX
+en	ex5.5		5	2004-07-01	Poké Card Creator Pack				EX
+en	ex16	PK	108	2007-02-17	Power Keepers				EX
+en	ex1	RS	109	2003-07-01	Ruby & Sapphire				EX
+en	ex2	SS	100	2003-09-18	Sandstorm				EX
+en	ex4	MA	95	2004-03-01	Team Magma vs Team Aqua				EX
+en	ex7	TR	109	2004-11-01	Team Rocket Returns				EX
+en	ex10	UF	115	2005-08-22	Unseen Forces				EX
+en	exu		28	2005-08-22	Unseen Forces Unown Collection				EX
+en	gym2	G2	132	2000-10-16	Gym Challenge				Gym
+en	gym1	G1	132	2000-08-14	Gym Heroes				Gym
+en	hgssp	PR-HS	25	2010-02-11	HGSS Black Star Promos				HeartGold & SoulSilver
+en	hgss1	HS	123	2010-02-10	HeartGold SoulSilver				HeartGold & SoulSilver
+en	hgss4	TRI	102	2010-11-03	Triumphant				HeartGold & SoulSilver
+en	hgss3	UND	90	2010-08-18	Undaunted				HeartGold & SoulSilver
+en	hgss2	UL	95	2010-05-12	Unleashed				HeartGold & SoulSilver
+en	lc	LC	110	2002-05-24	Legendary Collection				Legendary Collection
+en	2011bw	MCD11	12	2011-06-17	McDonald's Collection 2011				McDonald's Collection
+en	2012bw	MCD12	12	2012-06-15	McDonald's Collection 2012				McDonald's Collection
+en	2014xy	MCD14	12	2014-05-23	McDonald's Collection 2014				McDonald's Collection
+en	2015xy	MCD15	12	2015-11-27	McDonald's Collection 2015				McDonald's Collection
+en	2016xy	MCD16	12	2016-08-20	McDonald's Collection 2016				McDonald's Collection
+en	2017sm	MCD17	12	2017-08-03	McDonald's Collection 2017				McDonald's Collection
+en	2018sm	MCD18	12	2018-10-19	McDonald's Collection 2018				McDonald's Collection
+en	2019sm	MCD19	12	2019-10-15	McDonald's Collection 2019				McDonald's Collection
+en	2021swsh	MCD21	25	2021-02-09	McDonald's Collection 2021				McDonald's Collection
+en	2022swsh	MCD22	15	2022-08-03	McDonald's Collection 2022				McDonald's Collection
+en	2023sv	MCD23	15	2023-08-01	McDonald's Collection 2023				McDonald's Collection
+en	2024sv	MCD24	15	2024-12-04	McDonald's Collection 2024				McDonald's Collection
+en	30th	30C	128	2026-09-16	30th Celebration				Mega Evolution
+en	30th-c	30C	30	2026-09-16	30th Classic Collection				Mega Evolution
+en	me02.5	ASC	217	2026-01-30	Ascended Heroes				Mega Evolution
+en	me04	CRI	86	2026-05-22	Chaos Rising				Mega Evolution
+en	me06	DLR	103	2026-11-06	Delta Reign				Mega Evolution
+en	mep	MEP	0	2025-09-26	MEP Black Star Promos				Mega Evolution
+en	me01	MEG	132	2025-09-26	Mega Evolution				Mega Evolution
+en	mee	MEE	16	2025-09-25	Mega Evolution Energy				Mega Evolution
+en	me03	POR	88	2026-03-27	Perfect Order				Mega Evolution
+en	me02	PFL	94	2025-11-14	Phantasmal Flames				Mega Evolution
+en	me05	PBL	84	2026-07-17	Pitch Black				Mega Evolution
+en	miscp		1	1996-01-01	Miscellaneous Promos				Miscellaneous
+en	neo4	N4	105	2002-02-28	Neo Destiny				Neo
+en	neo2	N2	75	2001-06-01	Neo Discovery				Neo
+en	neo1	N1	111	2000-12-16	Neo Genesis				Neo
+en	neo3	N3	64	2001-09-21	Neo Revelation				Neo
+en	si1	SI	18	2001-07-31	Southern Islands				Neo
+en	np	PR-NP	40	2003-10-01	Nintendo Black Star Promos				POP
+en	pop1	P1	17	2004-09-01	POP Series 1				POP
+en	pop2	P2	17	2005-08-01	POP Series 2				POP
+en	pop3	P3	17	2006-04-01	POP Series 3				POP
+en	pop4	P4	17	2006-08-01	POP Series 4				POP
+en	pop5	P5	17	2007-03-01	POP Series 5				POP
+en	pop6	P6	17	2007-09-01	POP Series 6				POP
+en	pop7	P7	17	2008-03-01	POP Series 7				POP
+en	pop8	P8	17	2008-09-01	POP Series 8				POP
+en	pop9	P9	17	2009-03-01	POP Series 9				POP
+en	pl4	AR	99	2009-11-04	Arceus				Platinum
+en	pl1	PL	127	2009-02-11	Platinum				Platinum
+en	ru1	RM	16	2009-12-02	Pokémon Rumble				Platinum
+en	pl2	RR	111	2009-05-16	Rising Rivals				Platinum
+en	pl3	SV	147	2009-08-19	Supreme Victors				Platinum
+en	sv03.5	MEW	165	2023-09-22	151				Scarlet & Violet
+en	sv10.5b	BLK	86	2025-07-17	Black Bolt				Scarlet & Violet
+en	sv10	DRI	182	2025-05-30	Destined Rivals				Scarlet & Violet
+en	sv09	JTG	159	2025-03-28	Journey Together				Scarlet & Violet
+en	mfb	MFB	48	2023-09-29	My First Battle				Scarlet & Violet
+en	sv03	OBF	197	2023-08-11	Obsidian Flames				Scarlet & Violet
+en	sv02	PAL	193	2023-06-09	Paldea Evolved				Scarlet & Violet
+en	sv04.5	PAF	91	2024-01-26	Paldean Fates				Scarlet & Violet
+en	sv04	PAR	182	2023-11-03	Paradox Rift				Scarlet & Violet
+en	sv08.5	PRE	131	2025-01-17	Prismatic Evolutions				Scarlet & Violet
+en	svp	SVP	225	2023-03-31	SVP Black Star Promos				Scarlet & Violet
+en	sv01	SVI	198	2023-03-31	Scarlet & Violet				Scarlet & Violet
+en	sve	SVE	24	2023-03-31	Scarlet & Violet Energy				Scarlet & Violet
+en	sv06.5	SFA	64	2024-08-02	Shrouded Fable				Scarlet & Violet
+en	sv07	SCR	142	2024-09-13	Stellar Crown				Scarlet & Violet
+en	sv08	SSP	191	2024-11-08	Surging Sparks				Scarlet & Violet
+en	sv05	TEF	162	2024-03-22	Temporal Forces				Scarlet & Violet
+en	sv06	TWM	167	2024-05-24	Twilight Masquerade				Scarlet & Violet
+en	sv10.5w	WHT	86	2025-07-17	White Flare				Scarlet & Violet
+en	sm3	BUS	147	2017-08-04	Burning Shadows				Sun & Moon
+en	sm7	CES	168	2018-08-03	Celestial Storm				Sun & Moon
+en	sm12	CEC	236	2019-11-01	Cosmic Eclipse				Sun & Moon
+en	sm4	CIN	111	2017-11-03	Crimson Invasion				Sun & Moon
+en	det1	DET	18	2019-03-29	Detective Pikachu				Sun & Moon
+en	sm7.5	DRM	70	2018-09-07	Dragon Majesty				Sun & Moon
+en	sm6	FLI	131	2018-05-04	Forbidden Light				Sun & Moon
+en	sm2	GRI	145	2017-05-05	Guardians Rising				Sun & Moon
+en	sm115	HIF	68	2019-08-23	Hidden Fates				Sun & Moon
+en	sma		94	2019-08-23	Hidden Fates Shiny Vault				Sun & Moon
+en	sm8	LOT	214	2018-11-02	Lost Thunder				Sun & Moon
+en	smp	SMP	248	2017-02-03	SM Black Star Promos				Sun & Moon
+en	sm3.5	SLG	73	2017-10-06	Shining Legends				Sun & Moon
+en	sm1	SUM	149	2017-02-03	Sun & Moon				Sun & Moon
+en	sm9	TEU	181	2019-01-31	Team Up				Sun & Moon
+en	sm5	UPR	156	2018-02-02	Ultra Prism				Sun & Moon
+en	sm10	UNB	214	2019-05-03	Unbroken Bonds				Sun & Moon
+en	sm11	UNM	236	2019-08-02	Unified Minds				Sun & Moon
+en	swsh10	ASR	189	2022-05-27	Astral Radiance				Sword & Shield
+en	swsh10tg	ASR:TG	30	2022-05-27	Astral Radiance Trainer Gallery				Sword & Shield
+en	swsh5	BST	163	2021-03-19	Battle Styles				Sword & Shield
+en	swsh9	BRS	172	2022-02-25	Brilliant Stars				Sword & Shield
+en	swsh9tg	BRS:TG	30	2022-02-25	Brilliant Stars Trainer Gallery				Sword & Shield
+en	cel25	CEL	25	2021-10-08	Celebrations				Sword & Shield
+en	cel25cc	CEL:CC	25	2021-10-08	Celebrations Classic Collection				Sword & Shield
+en	swsh3.5	CPA	73	2020-09-25	Champion's Path				Sword & Shield
+en	swsh6	CRE	198	2021-06-18	Chilling Reign				Sword & Shield
+en	swsh12.5	CRZ	159	2023-01-20	Crown Zenith				Sword & Shield
+en	swsh12.5gg	CRZ:GG	70	2023-01-20	Crown Zenith Galarian Gallery				Sword & Shield
+en	swsh3	DAA	189	2020-08-14	Darkness Ablaze				Sword & Shield
+en	swsh7	EVS	203	2021-08-27	Evolving Skies				Sword & Shield
+en	swsh8	FST	264	2021-11-12	Fusion Strike				Sword & Shield
+en	swsh11	LOR	196	2022-09-09	Lost Origin				Sword & Shield
+en	swsh11tg	LOR:TG	30	2022-09-09	Lost Origin Trainer Gallery				Sword & Shield
+en	fut2020	FUT20	5	2020-09-11	Pokémon Futsal 2020				Sword & Shield
+en	swsh10.5	PGO	78	2022-07-01	Pokémon GO				Sword & Shield
+en	swsh2	RCL	192	2020-05-01	Rebel Clash				Sword & Shield
+en	swshp		307	2019-11-15	SWSH Black Star Promos				Sword & Shield
+en	swsh4.5	SHF	72	2021-02-19	Shining Fates				Sword & Shield
+en	swsh4.5sv	SHF:SV	122	2021-02-19	Shining Fates Shiny Vault				Sword & Shield
+en	swsh12	SIT	195	2022-11-11	Silver Tempest				Sword & Shield
+en	swsh12tg	SIT:TG	30	2022-11-11	Silver Tempest Trainer Gallery				Sword & Shield
+en	swsh1	SSH	202	2020-02-07	Sword & Shield				Sword & Shield
+en	swsh4	VIV	185	2020-11-13	Vivid Voltage				Sword & Shield
+en	tk-bw-e	TK5E	30	2011-09-01	BW trainer Kit (Excadrill)				Trainer kits
+en	tk-bw-z	TK5Z	30	2011-09-01	BW trainer Kit (Zoroark)				Trainer kits
+en	tk-dp-l	TK3L	11	2007-09-01	DP trainer Kit (Lucario)				Trainer kits
+en	tk-dp-m	TK3M	12	2007-09-01	DP trainer Kit (Manaphy)				Trainer kits
+en	tk-ex-latia	TK1A	10	2004-07-01	EX trainer Kit (Latias)				Trainer kits
+en	tk-ex-latio	TK1O	10	2004-07-01	EX trainer Kit (Latios)				Trainer kits
+en	tk-ex-m	TK2M	12	2006-03-01	EX trainer Kit 2 (Minun)				Trainer kits
+en	tk-ex-p	TK2P	12	2006-03-01	EX trainer Kit 2 (Plusle)				Trainer kits
+en	tk-hs-g	TK4G	30	2010-05-01	HS trainer Kit (Gyarados)				Trainer kits
+en	tk-hs-r	TK4R	30	2010-05-01	HS trainer Kit (Raichu)				Trainer kits
+en	tk-sm-r	TK10A	30	2017-04-21	SM trainer Kit (Alolan Raichu)				Trainer kits
+en	tk-sm-l	TK10L	30	2017-04-21	SM trainer Kit (Lycanroc)				Trainer kits
+en	tk-xy-b	TK7A	30	2014-11-01	XY trainer Kit (Bisharp)				Trainer kits
+en	tk-xy-latia	TK8A	30	2015-04-29	XY trainer Kit (Latias)				Trainer kits
+en	tk-xy-latio	TK8O	30	2015-04-29	XY trainer Kit (Latios)				Trainer kits
+en	tk-xy-n	TK6N	30	2014-03-12	XY trainer Kit (Noivern)				Trainer kits
+en	tk-xy-p	TK9P	30	2016-04-27	XY trainer Kit (Pikachu Libre)				Trainer kits
+en	tk-xy-su	TK9S	30	2016-04-27	XY trainer Kit (Suicune)				Trainer kits
+en	tk-xy-sy	TK6S	30	2014-03-12	XY trainer Kit (Sylveon)				Trainer kits
+en	tk-xy-w	TK7B	30	2014-11-01	XY trainer Kit (Wigglytuff)				Trainer kits
+en	xy7	AOR	98	2015-08-12	Ancient Origins				XY
+en	xy9	BKP	122	2016-02-03	BREAKpoint				XY
+en	xy8	BKT	162	2015-11-04	BREAKthrough				XY
+en	dc1	DCR	34	2015-03-25	Double Crisis				XY
+en	xy12	EVO	108	2016-11-02	Evolutions				XY
+en	xy10	FCO	124	2016-05-02	Fates Collide				XY
+en	xy2	FLF	106	2014-05-07	Flashfire				XY
+en	xy3	FFI	111	2014-08-13	Furious Fists				XY
+en	g1	GEN	83	2016-02-22	Generations				XY
+en	xy0	KSS	39	2013-11-08	Kalos Starter Set				XY
+en	xy4	PHF	119	2014-11-05	Phantom Forces				XY
+en	xy5	PRC	160	2015-02-04	Primal Clash				XY
+en	xy6	ROS	108	2015-05-06	Roaring Skies				XY
+en	xy11	STS	114	2016-08-03	Steam Siege				XY
+en	xy1	XY	146	2014-02-05	XY				XY
+en	xyp	XYP	211	2013-10-12	XY Black Star Promos				XY
+en	xya		6	2014-02-05	Yellow A Alternate				XY
+asia	ADV1	ADV1	55	2003-01-31		拡張パック			EX
+asia	BW8a	BW8a	51	2012-12-14		ラセンフォース			Black & White
+asia	M-P	M-P	0	2025-07-28		メガ プロモカード	特典卡 超級進化		Mega Evolution
+asia	M1L	M1L	63	2025-08-01		メガブレイブ	超級勇氣		Mega Evolution
+asia	M1S	M1S	63	2025-08-01		メガシンフォニア	超級交響樂		Mega Evolution
+asia	M2	M2	80	2025-09-26		インフェルノX	烈獄狂火X		Mega Evolution
+asia	M2a	M2a	193	2025-11-28		MEGAドリームex	超級進化夢想ex		Mega Evolution
+asia	M3	M3	80	2026-01-23		ムニキスゼロ	虛無歸零		Mega Evolution
+asia	M4	M4	83	2026-03-13		ニンジャスピナー	忍者飛旋		Mega Evolution
+asia	M5	M5	81	2026-05-22		アビスアイ	深淵之瞳		Mega Evolution
+asia	M6	M6	76	2026-07-31		ストームエメラルダ	綠寶石風暴		Mega Evolution
+asia	M6a	M6a	103	2026-09-16		30th CELEBRATION	30th CELEBRATION		Mega Evolution
+asia	MBG	MBG	21	2025-09-05		スターターセットMEGA メガゲンガーex	挑戰牌組「超級耿鬼ex」		Mega Evolution
+asia	MC	MC	742	2025-12-19		スタートデッキ100 バトルコレクション	初階牌組 100對戰收藏		Mega Evolution
+asia	MF	MF	40	2026-09-16		30th CELEBRATION プレミアムデッキセット エーフィ・ブラッキー	頂級牌組組合 「太陽伊布・月亮伊布」		Mega Evolution
+asia	PCG1	PCG1	82	2004-04-09		伝説の飛翔			EX
+asia	PCG2	PCG2	82	2004-07-01		蒼空の激突			EX
+asia	PCG3	PCG3	84	2004-10-15		ロケット団の逆襲			EX
+asia	PCG4	PCG4	106	2005-04-08		金の空、銀の海			EX
+asia	PCG5	PCG5	86	2005-06-30		まぼろしの森			EX
+asia	PCG6	PCG6	86	2005-10-28		ホロンの研究塔			EX
+asia	PCG7	PCG7	52	2006-01-27		ホロンの幻影			EX
+asia	PCG8	PCG8	75	2006-03-10		きせきの結晶			EX
+asia	PCG9	PCG9	68	2006-06-29		さいはての攻防			EX
+asia	PMCG1	PMCG1	102	1996-10-20		拡張パック			Base
+asia	PMCG2	PMCG2	48	1997-03-05		ポケモンジャングル			Base
+asia	PMCG3	PMCG3	48	1997-06-21		化石の秘密			Base
+asia	PMCG4	PMCG4	65	1997-11-21		ロケット団			Base
+asia	PMCG5	PMCG5	96	1998-10-24		リーダーズスタジアム			Base
+asia	PMCG6	PMCG6	98	1999-06-25		闇からの挑戦			Base
+asia	S10D	S10D	67	2022-04-08		タイムゲイザー	時間觀察者		Sword & Shield
+asia	S10P	S10P	67	2022-04-08		スペースジャグラー	空間魔術師		Sword & Shield
+asia	S10a	S10a	71	2022-05-13		ダークファンタズマ	黑暗亡靈		Sword & Shield
+asia	S10b	S10b	71	2022-06-17		Pokémon GO	Pokémon GO		Sword & Shield
+asia	S11	S11	100	2022-07-15		ロストアビス	三連音爆		Sword & Shield
+asia	S11a	S11a	68	2022-09-02		白熱のアルカナ	白熱奧祕		Sword & Shield
+asia	S12	S12	98	2022-10-21		パラダイムトリガー	思維激盪		Sword & Shield
+asia	S12a	S12a	172	2022-12-02		VSTARユニバース	天地萬物VSTAR		Sword & Shield
+asia	S4	S4	100	2020-09-18		仰天のボルテッカー	驚天伏特攻擊		Sword & Shield
+asia	S4a	S4a	190	2020-11-20		シャイニースターV	閃色明星V		Sword & Shield
+asia	S5I	S5I	70	2021-01-22		一撃マスター	一撃大師		Sword & Shield
+asia	S5R	S5R	70	2021-01-22		連撃マスター	連撃大師		Sword & Shield
+asia	S5a	S5a	70	2021-03-19		双璧のファイター	雙璧戰士		Sword & Shield
+asia	S6H	S6H	70	2021-04-23		白銀のランス	銀白戰槍		Sword & Shield
+asia	S6K	S6K	70	2021-04-23		漆黒のガイスト	漆黑幽魂		Sword & Shield
+asia	S6a	S6a	69	2021-05-28		イーブイヒーローズ	伊布英雄		Sword & Shield
+asia	S7D	S7D	67	2021-07-09		摩天パーフェクト	摩天巔峰		Sword & Shield
+asia	S7R	S7R	67	2021-07-09		蒼空ストリーム	蒼空烈流		Sword & Shield
+asia	S8	S8	100	2021-09-24		フュージョンアーツ	匯流藝術		Sword & Shield
+asia	S8a	S8a	28	2021-10-22		25th アニバーサリーコレクション	25週年收藏款		Sword & Shield
+asia	S8b	S8b	184	2021-12-03		VMAXクライマックス	VMAX絕群壓軸		Sword & Shield
+asia	S9	S9	100	2022-01-14		スターバース	星星誕生		Sword & Shield
+asia	S9a	S9a	67	2022-02-25		バトルリージョン	對戰地區		Sword & Shield
+asia	SC1D	SC1D	164	2020-06-19			劍&盾		Sword & Shield
+asia	SC1a	SC1a	154	2020-06-19			劍&盾 SET A		Sword & Shield
+asia	SC1b	SC1b	153	2020-06-19			劍&盾 SET B		Sword & Shield
+asia	SC2D	SC2D	157	2020-08-21			無極力量		Sword & Shield
+asia	SC2a	SC2a	145	2020-08-21			無極力量 SET A		Sword & Shield
+asia	SC2b	SC2b	144	2020-08-21			無極力量 SET B		Sword & Shield
+asia	SCA	SCA	135	2020-11-27			搭檔		Sword & Shield
+asia	SCB	SCB	156	2021-01-29			挑戰		Sword & Shield
+asia	SCC	SCC	172	2021-06-11			進化		Sword & Shield
+asia	SCD	SCD	159	2021-10-01			強大		Sword & Shield
+asia	SDL	SDL	21	2022-11-04			噴火龍		Sword & Shield
+asia	SDM	SDM	22	2022-11-04			超夢		Sword & Shield
+asia	SDP	SDP	22	2022-11-04			皮卡丘		Sword & Shield
+asia	SH	SH	38	2021-06-28			寶可夢卡牌家庭組合		Sword & Shield
+asia	SI	SI	414	2022-02-18			初階牌組100		Sword & Shield
+asia	SJ	SJ	28	2022-01-28			藏瑪然特VS無極汰那		Sword & Shield
+asia	SK	SK	30	2022-01-28			頂級訓練家收藏箱 VSTAR		Sword & Shield
+asia	SLD	SLD	20	2022-03-11			起始組合VSTAR 達克萊伊		Sword & Shield
+asia	SLL	SLL	21	2022-03-11			起始組合VSTAR 路卡利歐		Sword & Shield
+asia	SN	SN	24	2022-10-02			初階牌組100 特別版		Sword & Shield
+asia	SP5	SP5	0	2021-08-27			強大		Sword & Shield
+asia	SP6	SP6	6	2022-08-26			VSTAR特別組合		Sword & Shield
+asia	SPD	SPD	20	2022-08-26			VSTAR&VMAX 高級牌組 代歐奇希斯		Sword & Shield
+asia	SPZ	SPZ	20	2022-08-26			VSTAR&VMAX 高級牌組 捷拉奧拉		Sword & Shield
+asia	CSMPiC	CSMPiC	24	2023-04-15				对战派对组合 奖励包	Sun & Moon
+asia	SM10	SM10	95	2019-03-01		ダブルブレイズ			Sun & Moon
+asia	SM10a	SM10a	54	2019-04-05		ジージーエンド			Sun & Moon
+asia	SM10b	SM10b	54	2019-04-26		スカイレジェンド			Sun & Moon
+asia	SM11	SM11	94	2019-05-31		ミラクルツイン			Sun & Moon
+asia	SM11a	SM11a	64	2019-07-05		リミックスバウト			Sun & Moon
+asia	SM11b	SM11b	49	2019-08-02		ドリームリーグ			Sun & Moon
+asia	SM12	SM12	95	2019-09-06		オルタージェネシス			Sun & Moon
+asia	SM12a	SM12a	173	2019-10-04		TAG TEAM GX タッグオールスターズ			Sun & Moon
+asia	SM1M	SM1M	60	2016-12-09		コレクションムーン			Sun & Moon
+asia	SM1S	SM1S	60	2016-12-09		コレクションサン			Sun & Moon
+asia	SM1p	SM1p	51	2017-01-27		サン＆ムーン			Sun & Moon
+asia	SM2K	SM2K	50	2017-03-17		キミを待つ島々			Sun & Moon
+asia	SM2L	SM2L	50	2017-03-17		アローラの月光			Sun & Moon
+asia	SM2p	SM2p	49	2017-04-21		新たなる試練の向こう			Sun & Moon
+asia	SM3H	SM3H	51	2017-06-16		闘う虹を見たか			Sun & Moon
+asia	SM3N	SM3N	51	2017-06-16		光を喰らう闇			Sun & Moon
+asia	SM3p	SM3p	72	2017-07-15		ひかる伝説			Sun & Moon
+asia	SM4A	SM4A	50	2017-09-15		超次元の暴獣			Sun & Moon
+asia	SM4S	SM4S	50	2017-09-15		覚醒の勇者			Sun & Moon
+asia	SM4p	SM4p	114	2017-10-20		GXバトルブースト			Sun & Moon
+asia	SM5M	SM5M	66	2017-12-08		ウルトラムーン			Sun & Moon
+asia	SM5S	SM5S	66	2017-12-08		ウルトラサン			Sun & Moon
+asia	SM5p	SM5p	50	2018-01-19		ウルトラフォース			Sun & Moon
+asia	SM6	SM6	94	2018-03-02		禁断の光			Sun & Moon
+asia	SM6a	SM6a	53	2018-04-06		ドラゴンストーム			Sun & Moon
+asia	SM6b	SM6b	66	2018-05-30		チャンピオンロード			Sun & Moon
+asia	SM7	SM7	96	2018-06-01		裂空のカリスマ			Sun & Moon
+asia	SM7a	SM7a	50	2018-08-03		迅雷スパーク			Sun & Moon
+asia	SM7b	SM7b	50	2018-08-03		フェアリーライズ			Sun & Moon
+asia	SM8	SM8	95	2018-09-07		超爆インパクト			Sun & Moon
+asia	SM8a	SM8a	52	2018-10-05		ダークオーダー			Sun & Moon
+asia	SM8b	SM8b	150	2018-10-05		GXウルトラシャイニー			Sun & Moon
+asia	SM9	SM9	95	2018-12-07		タッグボルト			Sun & Moon
+asia	SM9a	SM9a	55	2019-01-11		ナイトユニゾン			Sun & Moon
+asia	SM9b	SM9b	54	2019-02-01		フルメタルウォール			Sun & Moon
+asia	SV-P	SV-P	0	2022-11-29		スカーレット&バイオレット プロモカード	特典卡 朱&紫		Scarlet & Violet
+asia	SV10	SV10	98	2025-04-18		ロケット団の栄光	火箭隊的榮耀	火箭隊的榮耀	Scarlet & Violet
+asia	SV11B	SV11B	86	2025-06-06		ブラックボルト	漆黑伏特		Scarlet & Violet
+asia	SV11W	SV11W	86	2025-06-06		ホワイトフレア	純白閃焰		Scarlet & Violet
+asia	SV1S	SV1S	78	2023-01-20		スカーレットex	朱ex		Scarlet & Violet
+asia	SV1V	SV1V	78	2023-01-20		バイオレットex	紫ex		Scarlet & Violet
+asia	SV1a	SV1a	73	2023-03-10		トリプレットビート	三連音爆		Scarlet & Violet
+asia	SV2D	SV2D	71	2023-04-14		クレイバースト	碟旋暴擊		Scarlet & Violet
+asia	SV2P	SV2P	71	2023-04-14		スノーハザード	冰雪險境		Scarlet & Violet
+asia	SV2a	SV2a	165	2023-06-16		ポケモンカード151	寶可夢卡牌151		Scarlet & Violet
+asia	SV3	SV3	108	2023-07-28		黒炎の支配者	黯焰支配者		Scarlet & Violet
+asia	SV3a	SV3a	62	2023-09-22		レイジングサーフ	激狂駭浪		Scarlet & Violet
+asia	SV4K	SV4K	66	2023-10-27		古代の咆哮	古代咆哮		Scarlet & Violet
+asia	SV4M	SV4M	66	2023-10-27		未来の一閃	未來閃光		Scarlet & Violet
+asia	SV4a	SV4a	190	2023-12-01		シャイニートレジャーex	閃色寶藏ex		Scarlet & Violet
+asia	SV5K	SV5K	71	2024-01-26		ワイルドフォース	狂野之力		Scarlet & Violet
+asia	SV5M	SV5M	71	2024-01-26		サイバージャッジ	異度審判		Scarlet & Violet
+asia	SV5a	SV5a	66	2024-03-22		クリムゾンヘイズ	緋紅薄霧		Scarlet & Violet
+asia	SV6	SV6	101	2024-04-26		変幻の仮面	變幻假面		Scarlet & Violet
+asia	SV6a	SV6a	64	2024-06-07		ナイトワンダラー	黑夜漫遊者		Scarlet & Violet
+asia	SV7	SV7	102	2024-07-19		ステラミラクル	星晶奇跡	星晶奇跡	Scarlet & Violet
+asia	SV7a	SV7a	64	2024-09-13		楽園ドラゴーナ	樂園騰龍	樂園騰龍	Scarlet & Violet
+asia	SV8	SV8	106	2024-10-18		超電ブレイカー	超電突圍	超電突圍	Scarlet & Violet
+asia	SV8a	SV8a	187	2024-12-06		テラスタルフェスex	太晶慶典ex	太晶慶典ex	Scarlet & Violet
+asia	SV9	SV9	100	2025-01-24		バトルパートナーズ	對戰搭檔	對戰搭檔	Scarlet & Violet
+asia	SV9a	SV9a	63	2025-03-14		熱風のアリーナ	熱風競技場	熱風競技場	Scarlet & Violet
+asia	SVAL	SVAL	21	2023-08-11			起始組合ex 呆火鱷&電龍 ex		Scarlet & Violet
+asia	SVAM	SVAM	23	2023-08-11			起始組合ex 新葉喵&路卡利歐 ex		Scarlet & Violet
+asia	SVAW	SVAW	23	2023-08-11			起始組合ex 潤水鴨&謎擬Ｑ ex		Scarlet & Violet
+asia	SVB	SVB	28	2023-03-03			頂級訓練家收藏箱ex		Scarlet & Violet
+asia	SVC	SVC	21	2023-04-28			皮卡丘特別組合		Scarlet & Violet
+asia	SVD	SVD	139	2023-07-21			ex初階牌組		Scarlet & Violet
+asia	SVEL	SVEL	20	2023-09-29			骨紋巨聲鱷ex		Scarlet & Violet
+asia	SVEM	SVEM	20	2023-09-29			超夢ex		Scarlet & Violet
+asia	SVF	SVF	38	2023-08-11			黯焰支配者		Scarlet & Violet
+asia	SVHK	SVHK	22	2024-02-02			未來密勒頓ex		Scarlet & Violet
+asia	SVHM	SVHM	22	2024-02-02			閃色寶藏ex		Scarlet & Violet
+asia	SVK	SVK	44	2024-07-19		デッキビルドBOX ステラミラクル	牌組構築BOX 樂園騰龍		Scarlet & Violet
+asia	SVLN	SVLN	22	2024-08-30		スターターセット テラスタイプ：ステラ ニンフィアex			Scarlet & Violet
+asia	SVLS	SVLS	22	2024-08-30		スターターセット テラスタイプ：ステラ ソウブレイズex			Scarlet & Violet
+asia	SVP1	SVP1	7	2023-06-02			ex特別組合		Scarlet & Violet
+asia	WCS23	WCS23	30	2023-07-28		ポケモンワールドチャンピオンシップス2023横浜 記念デッキ「ピカチュウ」			Scarlet & Violet
+asia	VS1	VS1	141	2001-07-19		ポケモンカード★VS			Other
+asia	CP1	CP1	34	2015-01-30		マグマ団VSアクア団 ダブルクライシス			XY
+asia	CP2	CP2	27	2015-07-18		伝説キラコレクション			XY
+asia	E1	E1	128	2001-12-01		基本拡張パック			E-Card
+asia	E2	E2	92	2002-03-08		地図にない町			E-Card
+asia	E3	E3	87	2002-05-24		海からの風			E-Card
+asia	E4	E4	88	2002-08-23		裂けた大地			E-Card
+asia	E5	E5	88	2002-10-04		神秘なる山			E-Card
+asia	neo1	neo1	96	2000-02-04		金、銀、新世界へ...			Neo
+asia	neo2	neo2	56	2000-07-07		遺跡をこえて...			Neo
+asia	neo3	neo3	57	2000-11-23		めざめる伝説			Neo
+asia	neo4	neo4	113	2001-04-20		闇、そして光へ...			Neo
+asia	web1	web1	48	2001-10-20		ポケモンカード★web			Other
+asia	SD	SD	127			Vスタートデッキ			Sword & Shield
+asia	SMA	SMA	59			スターターセット			Sun & Moon
+asia	Pt1	Pt1|DPt1-B	96	2008-10-10		ギンガの覇道			Diamond & Pearl
+asia	MPS	MPS	0			映画10周年記念 プレミアムシート			Diamond & Pearl
+asia	SF	SF	33			プレミアムトレーナーボックス ICHIGEKI、RENGEKI			Sword & Shield
+asia	SMN	SMN	29			デッキビルドBOX「TAG TEAM GX」			Sun & Moon
+asia	SNPo	SNPo	10			進化パック「オンバーンBREAK」			XY
+asia	SGG	SGG	19			ハイクラスデッキ「ゲンガーVMAX」			Sword & Shield
+asia	XY3	XY3	96	2014-09-13		ライジングフィスト			XY
+asia	SMB	SMB	18			プレミアムトレーナーボックス			Sun & Moon
+asia	SP2	SP2	4			VMAXスペシャルセット			Sword & Shield
+asia	BW3a	BW3a|BW3-Bp	52	2011-09-16		サイコドライブ			Black & White
+asia	SMK	SMK	31			トレーナーバトルデッキ：ニビシティジムのタケシ			Sun & Moon
+asia	SA	SA	23			スターターセットV			Sword & Shield
+asia	DP6	DP6|DPs-B	92	2008-07-10		破空の激闘			Diamond & Pearl
+asia	Br	Br	11			バトルスタートデッキ ライチュウ			Diamond & Pearl
+asia	DPt2-Sg	DPt2-Sg	18			対戦スターターパックSP「ゴウカザルVSエルレイド」（ゴウカザルデッキ）			Diamond & Pearl
+asia	CS1t	CS1t	9			コレクションシート 旅立ちの仲間 ツタージャ			Black & White
+asia	XY7	XY7|XY7-B	81	2015-06-20		バンデットリング			XY
+asia	XYB	XYB	18			ハイパーメタルチェーンデッキ60「ディアルガEX+ギルガルドEX」			XY
+asia	SMM	SMM	31			スターターセット TAG TEAM GX 「エーフィ&デオキシスGX」			Sun & Moon
+asia	CS1m	CS1m	9			コレクションシート 旅立ちの仲間 ミジュマル			Black & White
+asia	BW8b	BW8b|BW8-Brn	51	2012-12-14		ライデンナックル			Black & White
+asia	LL	LL	40	2010-04-16		強化パック ロストリンク			HeartGold & SoulSilver
+asia	XY6	XY6|XY6-B	78	2015-03-14		エメラルドブレイク			XY
+asia	PCG10	PCG10|WCP	108	2007-07-05		ワールドチャンピオンズパック			EX
+asia	XYA	XYA	21			メガバトルデッキ60「リザードンEX」			XY
+asia	SM-XY	SM-XY	18			プレミアムトレーナーボックス			Sun & Moon
+asia	SB	SB	24			プレミアムトレーナーボックス ソード＆シールド			Sword & Shield
+asia	MP1	MP1	23			スタートデッキ100 バトルコレクション コロちゃおVer.			Mega Evolution
+asia	MMB-P	MMB-P	49			メガマスターデッキビルドBOX パワースタイル			XY
+asia	DP5b	DP5b|DP5	0	2008-03-14		怒りの神殿・秘境の叫び			Diamond & Pearl
+asia	HSt	HSt	37			はじめてセット forガール （ツタージャデッキ）			Black & White
+asia	XYE	XYE	22			対戦スタートセット30「エンブオーEX VS トゲキッスEX」			XY
+asia	Bd	Bd	10			バトルスタートデッキ ドダイトス			Diamond & Pearl
+asia	El	El	15			エキスパートデッキ リーフィアVSメタグロス ＋Online（リーフィアデッキ）			Diamond & Pearl
+asia	BW4	BW4|BW4-B	69	2011-12-16		ダークラッシュ			Black & White
+asia	DS	DS	20	2012-01-27		ドラゴンセレクション			Black & White
+asia	SC	SC	20	2013-02-01		シャイニーコレクション			Black & White
+asia	DPt2-Se	DPt2-Se	18			対戦スターターパックSP「ゴウカザルVSエルレイド」（エルレイドデッキ）			Diamond & Pearl
+asia	EBB	EBB|BW10-B	93	2013-07-13		EXバトルブースト			Black & White
+asia	S2	S2	96	2020-03-06		反逆クラッシュ			Sword & Shield
+asia	PPD	PPD	17			プラズマ団パワードデッキ30			Black & White
+asia	S3	S3	100	2020-06-05		ムゲンゾーン			Sword & Shield
+asia	S2a	S2a	70	2020-04-24		爆炎ウォーカー			Sword & Shield
+asia	DPt-GBpo	DPt-GBpo	15			ギフトボックス（ポッチャマデッキ）			Diamond & Pearl
+asia	MG	MG	16			30枚デッキ対戦set「ミュウツーVSゲノセクト」			Black & White
+asia	DPt4-Slp	DPt4-Slp	17			構築スタンダードデッキ「アルセウスLV.X雷＆超」			Diamond & Pearl
+asia	MEM	MEM	17			スターターセットex ニャオハ＆マスカーニャex			Mega Evolution
+asia	CPs	CPs	12			コレクションパック シェイミLV.X			Diamond & Pearl
+asia	XY	XY	171	2017-04-21		THE BEST OF XY			XY
+asia	SGI	SGI	22			ハイクラスデッキ「インテレオンVMAX」			Sword & Shield
+asia	HXY	HXY	39			はじめてセット			XY
+asia	DP2	DP2	0	2007-03-02		湖の秘密			Diamond & Pearl
+asia	DPt3-Sg	DPt3-Sg	16			対戦スターターパックSP「ガブリアスVSリザードン」（ガブリアスデッキ）			Diamond & Pearl
+asia	L2	L2|L2-B	80	2010-02-11		よみがえる伝説			HeartGold & SoulSilver
+asia	DPt-EPd	DPt-EPd	13			エントリーパック(ディアルガデッキ)			Diamond & Pearl
+asia	CPr	CPr	12			コレクションパック レジギガスLV.X			Diamond & Pearl
+asia	L1b	L1b|L1-Bss	70	2009-10-09		ソウルシルバーコレクション			HeartGold & SoulSilver
+asia	DP4b	DP4b|DP4	0	2007-10-26		月光の追跡・夜明けの疾走			Diamond & Pearl
+asia	DPt-GBpi	DPt-GBpi	15			ギフトボックス（ピカチュウデッキ）			Diamond & Pearl
+asia	BKB	BKB	18			バトル強化デッキ60「ブラックキュレムEX」			Black & White
+asia	BW6a	BW6a|BW6-Bf	59	2012-07-13		フリーズボルト			Black & White
+asia	BKt	BKt	14			バトル強化デッキ テラキオン			Black & White
+asia	XYD	XYD	18			メガバトルデッキ60「レックウザEX」			XY
+asia	KLD	KLD	15			バトル強化デッキ30「ケルディオ」			Black & White
+asia	BW5b	BW5b|BW5-Brn	50	2012-03-16		リューノブレード			Black & White
+asia	EP08	EP08	0			エントリーパック’08 DX			Diamond & Pearl
+asia	DP-P	DP-P|DPP	0	2006-11-30		DP プロモカード			Diamond & Pearl
+asia	DPs-Sg	DPs-Sg	14			対戦スターターパック「ギラティナVSディアルガ」(ギラティナデッキ)			Diamond & Pearl
+asia	SVN	SVN	45			デッキビルドBOX「バトルパートナーズ」			Scarlet & Violet
+asia	SMP2	SMP2	24	2019-04-26		名探偵ピカチュウ			Sun & Moon
+asia	BW7	BW7|BW7-B	70	2012-09-14		プラズマゲイル			Black & White
+asia	S8a-P	S8a-P	25			プロモカードパック「25th ANNIVERSARY edition」			Sword & Shield
+asia	SP1	SP1	7			ザシアン＋ザマゼンタBOX			Sword & Shield
+asia	SM0	SM0	4	2016-11-18		ピカチュウと新しい仲間たち			Sun & Moon
+asia	SVJL	SVJL	21			バトルマスターデッキテラスタルリザードンex			Scarlet & Violet
+asia	XYH	XYH	26			メガバトルデッキ60「メガタブンネEX」			XY
+asia	BKZ	BKZ	18			バトル強化デッキ60「ゼクロムEX」			Black & White
+asia	HSZt	HSZt	34			はじめてセット 全国図鑑版 （ツタージャデッキ）			Black & White
+asia	SMD	SMD	26			30枚デッキ対戦セット「サトシVSロケット団」			Sun & Moon
+asia	Bk	Bk	10			バトルスタートデッキ カメックス			Diamond & Pearl
+asia	SVM	SVM	175			スタートデッキ Generations	雙ex初階牌組 Generations		Scarlet & Violet
+asia	L1a	L1a|L1-Bhg	70	2009-10-09		ハートゴールドコレクション			HeartGold & SoulSilver
+asia	BGSv	BGSv	20			バトルギフトセット「ボルトロスVSトルネロス」 （ボルトロスデッキ）			Black & White
+asia	WAK	WAK	47			みんなのWAKUWAKUバトル			Black & White
+asia	S1W	S1W	60	2019-12-06		ソード			Sword & Shield
+asia	DPs-Sd	DPs-Sd	14			対戦スターターパック「ギラティナVSディアルガ」(ディアルガデッキ)			Diamond & Pearl
+asia	BW-P	BW-P|BWP	0	2010-12-17		BW プロモカード			Black & White
+asia	GBR	GBR	15			ガブリアスデッキ30			Black & White
+asia	S3a	S3a	76	2020-07-10		伝説の鼓動			Sword & Shield
+asia	DPt3-Sl	DPt3-Sl	16			対戦スターターパックSP「ガブリアスVSリザードン」（リザードンデッキ）			Diamond & Pearl
+asia	Em	Em	14			エキスパートデッキ リーフィアVSメタグロス ＋Online（メタグロスデッキ）			Diamond & Pearl
+asia	SC2	SC2	21			スターターセットVMAX リザードン			Sword & Shield
+asia	SMF	SMF	20			プレミアムトレーナーボックス ウルトラサン・ウルトラムーン			Sun & Moon
+asia	CPm	CPm	12			コレクションパック ミュウツーLV.X			Diamond & Pearl
+asia	SP3	SP3	6			ジャンボパックセット 白銀のランス＆漆黒のガイスト			Sword & Shield
+asia	BW	BW	48			エクストラレギュレーションBOX			Black & White
+asia	L2-Sh	L2-Sh	19			構築スタンダードデッキ「ハガネール鋼」			HeartGold & SoulSilver
+asia	SME	SME	21			スターターセット伝説「ソルガレオGX ルナアーラGX」			Sun & Moon
+asia	X30	X30	14			ゼルネアスデッキ30			XY
+asia	SP4	SP4	4			VMAXスペシャルセット イーブイヒーローズ			Sword & Shield
+asia	S-P	S-P	0	2019-12-06		ソード&シールド プロモカード	特典卡 劍&盾		Sword & Shield
+asia	SMG	SMG	41			デッキビルドBOX「ウルトラムーン」			Sun & Moon
+asia	SVJP	SVJP	19			バトルマスターデッキパオジアンex			Scarlet & Violet
+asia	SVOD	SVOD	18			スターターセットex ダイゴのダンバル＆メタグロスex	挑戰牌組 大吾的鐵啞鈴&巨金怪ex		Scarlet & Violet
+asia	DPt-GBna	DPt-GBna	14			ギフトボックス（ナエトルデッキ）			Diamond & Pearl
+asia	MA	MA	43			プレミアムトレーナーボックスMEGA			Mega Evolution
+asia	L3	L3|L3-B	80	2010-07-08		頂上大激突			HeartGold & SoulSilver
+asia	20th	20th	72			ポケットモンスターカードゲーム スターターパック			XY
+asia	L2-Sb	L2-Sb	19			構築スタンダードデッキ「バンギラス悪」			HeartGold & SoulSilver
+asia	DP1	DP1	0	2006-11-30		時空の創造			Diamond & Pearl
+asia	SVG	SVG	49			スペシャルデッキセットex フシギバナ・リザードン・カメックス			Scarlet & Violet
+asia	BW9	BW9|BW9-B	76	2013-03-15		メガロキャノン			Black & White
+asia	Ran	Ran	16			乱戦！ポケモンスクランブル×ポケモンカードゲーム			Other
+asia	SMC	SMC	21			「スターターセット改造「カプ・ブルルGX」」			Sun & Moon
+asia	MEE	MEE	19			スターターセットex イーブイex			Mega Evolution
+asia	MDB	MDB	46			トッププレイヤーが選ぶ100＋40枚 マスターデッキビルドBOX EX			Black & White
+asia	L-P	L-P|LP	0	2009-10-09		LEGEND プロモカード			HeartGold & SoulSilver
+asia	BW1b	BW1b|BW1-Bw	53	2010-12-17		ホワイトコレクション			Black & White
+asia	PPP	PPP	0			第5期プレイヤーズけいけんち			Other
+asia	BGSt	BGSt	20			バトルギフトセット「ボルトロスVSトルネロス」 （トルネロスデッキ）			Black & White
+asia	SZD	SZD	15			サザンドラデッキ30			Black & White
+asia	SVOM	SVOM	19			スターターセットex マリィのモルペコ＆オーロンゲex			Scarlet & Violet
+asia	DPt-MRP09	DPt-MRP09	22			映画公開記念ランダムパック2009			Diamond & Pearl
+asia	BKR	BKR	18			バトル強化デッキ60「レシラムEX」			Black & White
+asia	CP3	CP3	32	2016-01-29		ポケキュンコレクション			XY
+asia	Y30	Y30	14			イベルタルデッキ30			XY
+asia	HSPt	HSPt	34			はじめてセット ピカチュウver. （ツタージャデッキ）			Black & White
+asia	XYC	XYC	23			スーパーレジェンドセット60「ゼルネアスEX・イベルタルEX」			XY
+asia	CP5	CP5	36	2016-07-16		幻・伝説ドリームキラコレクション			XY
+asia	SEK	SEK	20			スターターセットVMAX カメックス			Sword & Shield
+asia	Pt4	Pt4|DPt4-B	90	2009-07-08		アルセウス光臨			Diamond & Pearl
+asia	Pt2	Pt2|DPt2-B	90	2008-12-26		時の果ての絆			Diamond & Pearl
+asia	HSPm	HSPm	34			はじめてセット ピカチュウver. （ミジュマルデッキ）			Black & White
+asia	HSZp	HSZp	34			はじめてセット 全国図鑑版 （ポカブデッキ）			Black & White
+asia	SO	SO	30			スペシャルデッキセット リザードンVSTAR vs レックウザVMAX	特別牌組組合 「噴火龍VSTAR vs 烈空坐VMAX」		Sword & Shield
+asia	SEF	SEF	21			スターターセットVMAX フシギバナ			Sword & Shield
+asia	Pt3	Pt3|DPt3-B	100	2009-03-06		フロンティアの鼓動			Diamond & Pearl
+asia	XY11b	XY11b|XY11-Br	54	2016-06-17		冷酷の反逆者			XY
+asia	XY-P	XY-P|XYP	0	2013-12-13		XY プロモカード			XY
+asia	Bb	Bb	9			バトルスタートデッキ ブーバーン			Diamond & Pearl
+asia	SMI	SMI	38			スターターセット			Sun & Moon
+asia	XY9	XY9|XY9-B	80	2015-12-11		破天の怒り			XY
+asia	SNPr	SNPr	10			進化パック「ライチュウBREAK」			XY
+asia	MBD	MBD	21			スターターセットMEGA メガディアンシーex	挑戰牌組 「超級蒂安希ex」		Mega Evolution
+asia	MPS08	MPS08	9			映画公開記念 プレミアムシート2008			Diamond & Pearl
+asia	CP4	CP4	131	2016-04-16		プレミアムチャンピオンパック EX×M×BREAK			XY
+asia	DPt4-Sgf	DPt4-Sgf	17			構築スタンダードデッキ「アルセウスLV.X草＆炎」			Diamond & Pearl
+asia	BKW	BKW	18			バトル強化デッキ60「ホワイトキュレムEX」			Black & White
+asia	BW3b	BW3b|BW3-Bh	52	2011-09-16		ヘイルブリザード			Black & White
+asia	XY11a	XY11a|XY11-Bb	54	2016-06-17		爆熱の闘士			XY
+asia	PW	PW	0			ピカチュウ ワールド			Other
+asia	KK	KK	18			最強爆流コンボデッキ60 カメックス＋キュレムEX			Black & White
+asia	S1a	S1a	70	2020-02-07		VMAXライジング			Sword & Shield
+asia	XY5a	XY5a|XY5-Bg	70	2014-12-13		ガイアボルケーノ			XY
+asia	BKv	BKv	14			バトル強化デッキ ビリジオン			Black & White
+asia	HSm	HSm	37			はじめてセット forガール （ミジュマルデッキ）			Black & White
+asia	XY10	XY10|XY10-B	78	2016-03-18		めざめる超王			XY
+asia	XY1a	XY1a|XY1-Bx	60	2013-12-13		コレクションX			XY
+asia	MMB-S	MMB-S	49			メガマスターデッキビルドBOX スピードスタイル			XY
+asia	S1H	S1H	60	2019-12-06		シールド			Sword & Shield
+asia	CP6	CP6	87	2016-09-16		ポケットモンスターカードゲーム 拡張パック 20th Anniversary			XY
+asia	XY1b	XY1b|XY1-By	60	2013-12-13		コレクションY			XY
+asia	HSZm	HSZm	34			はじめてセット 全国図鑑版 （ミジュマルデッキ）			Black & White
+asia	BW6b	BW6b|BW6-Bc	59	2012-07-13		コールドフレア			Black & White
+asia	XY4	XY4	88	2014-09-13		ファントムゲート			XY
+asia	DPt-EPp	DPt-EPp	13			エントリーパック(パルキアデッキ)			Diamond & Pearl
+asia	BKc	BKc	14			バトル強化デッキ コバルオン			Black & White
+asia	XYG	XYG	19			パーフェクトバトルデッキ60「ジガルデEX」			XY
+asia	DPt-P	DPt-P|DPtP	0	2008-10-10		DPt プロモカード			Diamond & Pearl
+asia	DP3	DP3	0	2007-07-05		ひかる闇			Diamond & Pearl
+asia	SMP1	SMP1	13			月刊コロコロコミック 2017年1月号付録「イワンコ全力デッキ」			Sun & Moon
+asia	SVI	SVI	66			バトルアカデミー	Trianers Camp		Scarlet & Violet
+asia	XY8b	XY8b|XY8-Br	59	2015-09-26		赤い閃光			XY
+asia	BW1a	BW1a|BW1-Bb	53	2010-12-17		ブラックコレクション			Black & White
+asia	DPt-EPg	DPt-EPg	13			エントリーパック(ギラティナデッキ)			Diamond & Pearl
+asia	SML	SML	51			ファミリーポケモンカードゲーム			Sun & Moon
+asia	SMJ	SMJ	35			プレミアムトレーナーボックス TAG TEAM GX			Sun & Moon
+asia	BTV	BTV	21			バトルテーマデッキ「ビクティニ」			Black & White
+asia	XY5b	XY5b|XY5-Bt	70	2014-12-13		タイダルストーム			XY
+asia	HSp	HSp	37			はじめてセット forガール （ポカブデッキ）			Black & White
+asia	XY2	XY2	80	2014-03-15		ワイルドブレイズ			XY
+asia	SM-P	SM-P|SMP	0	2016-12-09		サン&ムーン プロモカード	特典卡 太陽&月亮		Sun & Moon
+asia	BW2	BW2|BW2-B	66	2011-07-15		レッドコレクション			Black & White
+asia	XYF	XYF	16			コンボデッキ60「ゴルダックBREAK+パルキアEX」			XY
+asia	PBG	PBG	16			プラズマ団バトルギフトセット			Black & White
+asia	BW5a	BW5a|BW5-Brz	50	2012-03-16		リューズブラスト			Black & White
+asia	XY8a	XY8a|XY8-Bb	59	2015-09-26		青い衝撃			XY
+asia	DPt-GBhi	DPt-GBhi	13			ギフトボックス（ヒコザルデッキ）			Diamond & Pearl
+asia	SCS	SCS	21			スターターセットVMAX リザードン			Sword & Shield
+asia	CS1p	CS1p	9			コレクションシート 旅立ちの仲間 ポカブ			Black & White
+asia	HSPp	HSPp	34			はじめてセット ピカチュウver. （ポカブデッキ）			Black & White
+asia	MEZ	MEZ	19			スターターセットex ゾロア＆ゾロアークex			Mega Evolution
+asia	S8a-G	S8a-G	15			25th ANNIVERSARY GOLDEN BOX			Sword & Shield
+asia	SMH	SMH	131			GXスタートデッキ			Sun & Moon
+asia	M7	M7	78	2026-11-27		ハドウシーカー			Mega Evolution
+asia	AS5b	AS5b	186	2020-02-21			雙倍爆擊 SET B		Sun & Moon
+asia	AC2D	AC2D	176	2019-12-20			美夢成真組合篇		Sun & Moon
+asia	AC2a	AC2a	200	2019-12-20			美夢成真組合篇 SET A		Sun & Moon
+asia	AS6a	AS6a	196	2020-04-10			傳說交鋒 SET A		Sun & Moon
+asia	AC1D	AC1D	157	2019-10-09			眾星雲集組合篇		Sun & Moon
+asia	AC1a	AC1a	158	2019-10-09			眾星雲集組合篇 SET A		Sun & Moon
+asia	MTS	MTS	23				戰術牌組「超級沙奈朵ex」		Mega Evolution
+asia	SVTG	SVTG	19				戰術牌組「太晶烈咬陸鯊ex」		Scarlet & Violet
+asia	AC2b	AC2b	200	2019-12-20			美夢成真組合篇 SET B		Sun & Moon
+asia	SVTR	SVTR	21				戰術牌組「密勒頓ex」		Scarlet & Violet
+asia	AC1b	AC1b	158	2019-10-09			眾星雲集組合篇 SET B		Sun & Moon
+asia	AS6D	AS6D	168	2020-04-10			傳說交鋒		Sun & Moon
+asia	SVQP	SVQP	23				ex初階牌組 皮卡丘		Scarlet & Violet
+asia	AS5a	AS5a	184	2020-02-21			雙倍爆擊 SET A		Sun & Moon
+asia	SVO	SVO	21				挑戰牌組 瑪俐的莫魯貝可&長毛巨魔ex		Scarlet & Violet
+asia	SVPS	SVPS	8				ex特別組合 太晶屬性：星晶 蒼炎刃鬼ex		Scarlet & Violet
+asia	SVTH	SVTH	18				戰術牌組「巨鉗螳螂ex」		Scarlet & Violet
+asia	MTH	MTH	20				戰術牌組「超級巨牙鯊ex」		Mega Evolution
+asia	AS5D	AS5D	169	2020-02-21			雙倍爆擊		Sun & Moon
+asia	SVPN	SVPN	8				ex特別組合 太晶屬性：星晶 仙子伊布ex		Scarlet & Violet
+asia	SVQL	SVQL	22				ex初階牌組 噴火龍		Scarlet & Violet
+asia	SVTS	SVTS	22				戰術牌組「沙奈朵ex」		Scarlet & Violet
+asia	MTL	MTL	23				戰術牌組「超級噴火龍Xex」		Mega Evolution
+asia	MJ	MJ	22				New Trainer Journey		Mega Evolution
+asia	SVTM	SVTM	22				戰術牌組「魔幻假面喵ex」		Scarlet & Violet
+asia	SVTL	SVTL	21				戰術牌組「太晶噴火龍ex」		Scarlet & Violet
+asia	MTK	MTK	23				戰術牌組「超級快龍ex」		Mega Evolution
+asia	AS6b	AS6b	194	2020-04-10			傳說交鋒 SET B		Sun & Moon

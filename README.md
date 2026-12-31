@@ -1,20 +1,20 @@
-# Card Scanner
+# Jazka Scanner
 
 A simple iPhone app for scanning raw (ungraded) Pokémon cards. Point the camera at a card and it names it, prices it and adds it to your list. Cards worth keeping are flagged, even when they look basic.
 
-- **English, Japanese and Chinese.** 38,000 cards are built in. Japanese and Chinese cards show the English name too.
+- **English, Japanese and Chinese.** 51,000 cards are built in. Japanese and Chinese cards show the English name too.
 - **Reads on the phone.** Photos are never uploaded. Only the card's ID goes out, to look up its price.
-- **Your list.** Quantities, total value, a "worth keeping" filter, and spreadsheet export.
+- **Your collection.** Flick through it like Cover Flow, browse by set or series, see what it is worth, and export a spreadsheet.
 
 ## What it can't do yet
 
-- About four in five Japanese cards and just over half of the Traditional Chinese cards have a market price to look up. The rest are catalogued without one.
+- Many Japanese and Chinese cards have no market price to look up, including about 12,800 that TCGdex does not list yet. They are catalogued without one.
 - Only about 900 Simplified Chinese cards are in the database. Others can be saved with what was read off the card.
 - It can't tell a normal card from a reverse holo by looking. When the finish changes the price, it asks you to check.
 
 ## Building
 
-On a Mac, open `CardScanner.xcodeproj` in Xcode and follow [START HERE.txt](START%20HERE.txt). Every push to `main` also tests the card logic on Linux, and builds the whole app when GitHub has a Mac free (see the Actions tab).
+On a Mac, open `Jazka.xcodeproj` in Xcode and follow [START HERE.txt](START%20HERE.txt). Every push to `main` also tests the card logic on Linux, and builds the whole app when GitHub has a Mac free (see the Actions tab).
 
 To pick up new sets, rebuild the card list:
 

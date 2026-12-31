@@ -9,12 +9,17 @@ import UIKit
 struct Entry: Codable, Identifiable, Equatable {
     var id: String              // "ja:SV2a-025"
     var cardID: String?         // nil when the card is not in the database
+    var hasPrices = false       // whether the price service knows it
     var language: Language
     var name: String
     var english: String         // English name, when the printed one is in another language
+    var setID: String
     var setName: String
+    var series: String
+    var released: String        // "2023-06-16"
     var number: String
     var rarity: String
+    var type: String            // energy type letter
     var quantity = 1
     var added = Date.now
     var printings: [Printing] = []
@@ -23,19 +28,31 @@ struct Entry: Codable, Identifiable, Equatable {
 
     var printing: Printing? { printings.indices.contains(chosen) ? printings[chosen] : printings.first }
     var looksBasic: Bool { ["Common", "Uncommon", "Rare"].contains(rarity) }
+    var isShiny: Bool { !rarity.isEmpty && !looksBasic }
+    var setKey: String { "\(language.rawValue):\(setID)" }
+    var shortNumber: String { number.split(separator: "/").first.map(String.init) ?? "" }
 
     init(card: Card, language: Language, database: CardDatabase) {
-        let set = database.set(of: card), cardID = "\(set.id)-\(card.local)"
-        id = "\(language.rawValue):\(cardID)"; self.cardID = cardID; self.language = language
-        name = card.name(language); english = language == .english ? "" : card.en
-        setName = set.name(language); number = database.printedNumber(card); rarity = card.rarity
+        let set = database.set(of: card), key = database.key(card)
+        id = "\(language.rawValue):\(key)"; cardID = key; hasPrices = card.hasPrices; self.language = language
+        name = card.name(language); english = language == .english || card.en == card.name(language) ? "" : card.en
+        setID = set.id; setName = set.name(language); series = set.series; released = set.date
+        number = database.printedNumber(card); rarity = card.rarity; type = card.type
     }
+
+    /// A nameless cover, for the empty collection.
+    init(blank type: String) { self.init(unlisted: "", english: "", number: "", language: .english); self.type = type; id = "blank" + type; rarity = "Shiny" }
 
     /// A card that could be read but is not in the database.
     init(unlisted name: String, english: String, number: String, language: Language) {
         id = "x:\(language.rawValue):\(name):\(number)"; cardID = nil; self.language = language
-        self.name = name; self.english = english; setName = ""; self.number = number; rarity = ""
+        self.name = name; self.english = english; setID = "?"; setName = "Set not known"; series = "Other"; released = ""; self.number = number; rarity = ""; type = ""
     }
+}
+
+enum ScanLanguages: String, CaseIterable {
+    case all, english, japanese, chinese
+    var label: String { ["all": "All", "english": "English", "japanese": "Japanese", "chinese": "Chinese"][rawValue]! }
 }
 
 enum PriceState { case looking, unlisted, offline }
@@ -47,6 +64,12 @@ final class CardCollection {
     private(set) var rates = ExchangeRates()
     var currency: String { didSet { defaults.set(currency, forKey: "currency") } }
     var keepPrice: Double { didSet { defaults.set(keepPrice, forKey: "keepPrice") } }
+    var scanLanguages: ScanLanguages { didSet { defaults.set(scanLanguages.rawValue, forKey: "scanLanguages") } }
+    /// Scanning a card you already have adds a copy, instead of leaving the count alone.
+    var countRepeats: Bool { didSet { defaults.set(countRepeats, forKey: "countRepeats") } }
+    var englishFirst: Bool { didSet { defaults.set(englishFirst, forKey: "englishFirst") } }
+    var buzz: Bool { didSet { defaults.set(buzz, forKey: "buzz") } }
+    var keepPhotos: Bool { didSet { defaults.set(keepPhotos, forKey: "keepPhotos") } }
 
     @ObservationIgnored private let folder: URL
     @ObservationIgnored private let defaults: UserDefaults
@@ -62,6 +85,11 @@ final class CardCollection {
         let local = Locale.current.currency?.identifier ?? "AUD"
         currency = defaults.string(forKey: "currency") ?? (ExchangeRates.currencies.contains(local) ? local : "USD")
         keepPrice = defaults.object(forKey: "keepPrice") as? Double ?? 5
+        scanLanguages = defaults.string(forKey: "scanLanguages").flatMap(ScanLanguages.init) ?? .all
+        countRepeats = defaults.object(forKey: "countRepeats") as? Bool ?? false
+        englishFirst = defaults.object(forKey: "englishFirst") as? Bool ?? true
+        buzz = defaults.object(forKey: "buzz") as? Bool ?? true
+        keepPhotos = defaults.object(forKey: "keepPhotos") as? Bool ?? true
         try? FileManager.default.createDirectory(at: self.folder.appending(path: "photos"), withIntermediateDirectories: true)
         if let data = try? Data(contentsOf: file), let saved = try? JSONDecoder().decode(Saved.self, from: data) { entries = saved.entries; rates = saved.rates }
     }
@@ -78,8 +106,11 @@ final class CardCollection {
     /// Adds a card, or leaves it alone if it is already there. Returns true when it is new.
     @discardableResult
     func add(_ entry: Entry, photo: UIImage? = nil) -> Bool {
-        if let photo { setPhoto(photo, for: entry.id) }
-        guard self[entry.id] == nil else { updatePrice(entry.id); return false }
+        if let photo, keepPhotos { setPhoto(photo, for: entry.id) }
+        if let old = self[entry.id] {
+            if countRepeats { setQuantity(old.quantity + 1, for: old.id) }
+            updatePrice(entry.id); return false
+        }
         entries.insert(entry, at: 0); save(); updatePrice(entry.id)
         return true
     }
@@ -131,7 +162,8 @@ final class CardCollection {
     // MARK: Prices
 
     func updatePrice(_ id: String, force: Bool = false) {
-        guard let entry = self[id], let cardID = entry.cardID, priceStates[id] != .looking else { return }
+        guard let entry = self[id], priceStates[id] != .looking else { return }
+        guard entry.hasPrices, let cardID = entry.cardID else { priceStates[id] = .unlisted; return }
         if !force, let priced = entry.priced, Date.now.timeIntervalSince(priced) < 86_400 { return }
         priceStates[id] = .looking
         Task {
@@ -158,6 +190,10 @@ final class CardCollection {
         }
     }
 
+    /// The name to lead with, and the other one to show under it.
+    func title(_ entry: Entry) -> String { englishFirst && !entry.english.isEmpty ? entry.english : entry.name }
+    func secondName(_ entry: Entry) -> String { entry.english.isEmpty ? "" : englishFirst ? entry.name : entry.english }
+
     func value(_ printing: Printing?) -> Double? { printing.map { rates.convert($0.amount, from: $0.currency, to: currency) } }
     func value(_ entry: Entry) -> Double? { value(entry.printing) }
     func isKeeper(_ entry: Entry) -> Bool { (value(entry) ?? 0) >= keepPrice }
@@ -168,7 +204,8 @@ final class CardCollection {
         return entry.printings.filter { (value($0) ?? 0) >= keepPrice }.min { $0.amount < $1.amount }
     }
 
-    var total: Double { entries.reduce(0) { $0 + (value($1) ?? 0) * Double($1.quantity) } }
+    func total(_ list: [Entry]) -> Double { list.reduce(0) { $0 + (value($1) ?? 0) * Double($1.quantity) } }
+    var total: Double { total(entries) }
     var count: Int { entries.reduce(0) { $0 + $1.quantity } }
 
     func money(_ amount: Double) -> String {
@@ -192,7 +229,7 @@ final class CardCollection {
     }
 
     func exportFile() throws -> URL {
-        let url = FileManager.default.temporaryDirectory.appending(path: "my-cards.csv")
+        let url = FileManager.default.temporaryDirectory.appending(path: "jazka-cards.csv")
         try Data(csv().utf8).write(to: url, options: .atomic)
         return url
     }

@@ -18,12 +18,13 @@ final class Camera: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, @unc
     private var region = CGRect(x: 0.1, y: 0.1, width: 0.8, height: 0.6)
     private var script = Script.kana, misses = 0
 
-    func start(database: CardDatabase) async -> State {
+    func start(database: CardDatabase, languages: ScanLanguages) async -> State {
         guard AVCaptureDevice.default(for: .video) != nil else { return .unavailable }
         guard await AVCaptureDevice.requestAccess(for: .video) else { return .denied }
         return await withCheckedContinuation { done in
             queue.async {
-                self.matcher = CardMatcher(database: database)
+                self.matcher = CardMatcher(database: database, languages: languages)
+                self.script = languages == .english ? .latin : languages == .chinese ? .han : .kana
                 let ready = self.device != nil || self.configure()
                 if ready, !self.session.isRunning { self.session.startRunning() }
                 done.resume(returning: ready ? .running : .unavailable)
@@ -78,7 +79,7 @@ final class Camera: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, @unc
         let read = CardRead(lines: lines, database: matcher.database)
         guard lines.count >= 3, read.hasSomething else { return miss() }
         // Seen in the wrong script: switch to the right model and use the next frame.
-        if read.script != script { script = read.script; return }
+        if read.script != script, matcher.languages == .all { script = read.script; return }
         let match = matcher.match(read)
         if match.sure { misses = 0 } else { misses += 1; if misses >= 3 { rotate() } }
         let photo = match.best != nil || read.number != nil ? crop(pixels) : nil
@@ -91,7 +92,11 @@ final class Camera: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, @unc
         DispatchQueue.main.async { self.onReading?(nil) }
     }
 
-    private func rotate() { misses = 0; script = script == .kana ? .latin : script == .latin ? .han : .kana }
+    private func rotate() {
+        misses = 0
+        guard matcher?.languages == .all else { return } // you said which language, so stay on it
+        script = script == .kana ? .latin : script == .latin ? .han : .kana
+    }
 
     private func crop(_ pixels: CVPixelBuffer) -> UIImage? {
         let full = CIImage(cvPixelBuffer: pixels), w = full.extent.width, h = full.extent.height

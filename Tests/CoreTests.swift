@@ -1,6 +1,6 @@
 import Foundation
 import XCTest
-@testable import CardScanner
+@testable import Jazka
 
 #if !os(Linux)
 let database = CardDatabase.bundled(Bundle(for: Camera.self))
@@ -20,10 +20,20 @@ func lines(_ text: [(Double, String)]) -> [TextLine] {
 
 final class DatabaseTests: XCTestCase {
     func testEveryLanguageIsThere() {
-        XCTAssertGreaterThan(database.cards.count, 38_000)
-        XCTAssertGreaterThan(database.cards.filter { !$0.ja.isEmpty }.count, 13_000)
-        XCTAssertGreaterThan(database.cards.filter { !$0.tw.isEmpty }.count, 7_000)
+        XCTAssertGreaterThan(database.cards.count, 51_000)
+        XCTAssertGreaterThan(database.cards.filter { !$0.ja.isEmpty }.count, 24_000)
+        XCTAssertGreaterThan(database.cards.filter { !$0.tw.isEmpty }.count, 13_000)
         XCTAssertGreaterThan(database.cards.filter { !$0.cn.isEmpty }.count, 800)
+    }
+
+    func testEveryCardHasItsOwnKey() {
+        XCTAssertEqual(Set(database.cards.map { (database.set(of: $0).asian ? "a:" : "e:") + database.key($0) }).count, database.cards.count)
+    }
+
+    func testSetSize() {
+        XCTAssertEqual(database.size(ofSet: "base1", language: .english), 102)
+        XCTAssertGreaterThanOrEqual(database.size(ofSet: "SV2a", language: .japanese), 165)
+        XCTAssertEqual(database.size(ofSet: "nothing", language: .english), 0)
     }
 
     func testNumbers() {
@@ -116,6 +126,12 @@ final class MatchingTests: XCTestCase {
         let read = CardRead(lines: lines([(0.05, "Pikachu"), (0.95, "58/102"), (0.97, "©1995, 96, 98 Nintendo, Creatures, GAMEFREAK. ©1999 Wizards")]), database: database)
         XCTAssertEqual(read.year, 1999); XCTAssertEqual(read.number, "58")
         XCTAssertEqual(CardMatcher(database: database).match(read).best.map { database.set(of: $0).id }, "base1")
+    }
+
+    func testScanningOneLanguageOnly() {
+        let read = CardRead(lines: lines([(0.05, "ピカチュウ HP60"), (0.6, "このワザのダメージは"), (0.95, "025/165")]), database: database)
+        XCTAssertEqual(CardMatcher(database: database, languages: .japanese).match(read).best?.local, "025")
+        XCTAssertNil(CardMatcher(database: database, languages: .english).match(read).best)
     }
 
     func testOtherTextIsNotACard() {

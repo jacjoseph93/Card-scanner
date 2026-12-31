@@ -1,20 +1,36 @@
 import SwiftUI
-import UIKit
 
+/// Black, purple and chrome.
 enum Theme {
-    static let background = dynamic(0xFFD42E, 0x2C2407)
-    static let panel = dynamic(0xFFFDF4, 0x40360F)
-    static let ink = dynamic(0x1F1A08, 0xFFF5CF)
-    static let soft = dynamic(0x6A5A1C, 0xD5C590)
-    static let line = dynamic(0x1F1A08, 0xFFF5CF).opacity(0.16)
-    static let button = dynamic(0x1F1A08, 0xFFD42E)
-    static let buttonText = dynamic(0xFFF7D6, 0x2C2407)
-    static let red = dynamic(0xC4201D, 0xFF8F7A)
-    static let yellow = Color(hex: 0xFFD42E)
-    static let dark = Color(hex: 0x1F1A08)
+    static let ink = Color(hex: 0xF7F5FB), soft = Color(hex: 0xAEA8BB), line = Color.white.opacity(0.11)
+    static let purple = Color(hex: 0x8B46FF), lilac = Color(hex: 0xC3A2FF), night = Color(hex: 0x0A080E)
+    static let panel = gradient([(0x2A2338, 0), (0x17121F, 0.42), (0x0D0A13, 1)])
+    static let raised = gradient([(0x453B5C, 0), (0x2C2540, 0.49), (0x211A31, 0.51), (0x292139, 1)])
+    static let shine = gradient([(0xAB7BFF, 0), (0x8C49FF, 0.3), (0x7A36F2, 0.49), (0x6922E2, 0.51), (0x7A34EE, 1)])
+    static let chrome = gradient([(0xFFFFFF, 0.12), (0xD9D0EA, 0.46), (0x9D90BA, 0.54), (0xF0EAFF, 0.88)])
+    static let rim = LinearGradient(stops: [.init(color: .white.opacity(0.95), location: 0), .init(color: Color(hex: 0x8F82AD), location: 0.14), .init(color: Color(hex: 0x2B2438), location: 0.4),
+                                            .init(color: Color(hex: 0x17131F), location: 0.62), .init(color: Color(hex: 0x9C8DBD), location: 0.88), .init(color: .white.opacity(0.8), location: 1)], startPoint: .topLeading, endPoint: .bottomTrailing)
 
-    private static func dynamic(_ light: UInt32, _ dark: UInt32) -> Color {
-        Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(Color(hex: dark)) : UIColor(Color(hex: light)) })
+    private static func gradient(_ stops: [(UInt32, CGFloat)]) -> LinearGradient {
+        LinearGradient(stops: stops.map { Gradient.Stop(color: Color(hex: $0.0), location: $0.1) }, startPoint: .top, endPoint: .bottom)
+    }
+
+    /// Each energy type has a colour and a symbol, used for covers of cards without a photo.
+    static func look(_ type: String) -> (color: Color, symbol: String) {
+        switch type {
+        case "G": (Color(hex: 0x5FBF45), "leaf.fill")
+        case "R": (Color(hex: 0xFF7A33), "flame.fill")
+        case "W": (Color(hex: 0x4FA9F0), "drop.fill")
+        case "L": (Color(hex: 0xFFCB2E), "bolt.fill")
+        case "P": (Color(hex: 0xB86FE0), "eye.fill")
+        case "F": (Color(hex: 0xD18645), "mountain.2.fill")
+        case "D": (Color(hex: 0x6C7C8E), "moon.fill")
+        case "M": (Color(hex: 0xA9B8C4), "shield.fill")
+        case "Y": (Color(hex: 0xF58BBB), "sparkles")
+        case "N": (Color(hex: 0xC9A93C), "wind")
+        case "C": (Color(hex: 0xCFC4A8), "star.fill")
+        default: (Color(hex: 0x8B46FF), "rectangle.portrait.on.rectangle.portrait.fill")
+        }
     }
 }
 
@@ -24,119 +40,68 @@ extension Color {
     }
 }
 
-struct MainButton: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label.font(.headline).foregroundStyle(Theme.buttonText).padding(.horizontal, 18).frame(maxWidth: .infinity, minHeight: 50)
-            .background(Theme.button, in: .rect(cornerRadius: 14)).opacity(configuration.isPressed ? 0.75 : 1)
+extension View {
+    /// A glossy surface: light along the top edge, dark along the bottom.
+    func glossy<Fill: ShapeStyle>(_ fill: Fill, radius: CGFloat = 14) -> some View {
+        background(fill, in: .rect(cornerRadius: radius)).overlay {
+            RoundedRectangle(cornerRadius: radius)
+                .strokeBorder(LinearGradient(colors: [.white.opacity(0.3), .white.opacity(0.08), .black.opacity(0.5)], startPoint: .top, endPoint: .bottom), lineWidth: 1)
+                .allowsHitTesting(false)
+        }
     }
 }
 
-struct LineButton: ButtonStyle {
+struct ShineButton: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label.font(.headline).foregroundStyle(.white).shadow(color: .black.opacity(0.35), radius: 1, y: 1)
+            .padding(.horizontal, 20).frame(minHeight: 50).glossy(Theme.shine).shadow(color: Theme.purple.opacity(0.4), radius: 12, y: 6)
+            .opacity(configuration.isPressed ? 0.7 : 1)
+    }
+}
+
+struct RaisedButton: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label.font(.subheadline.weight(.semibold)).foregroundStyle(Theme.ink).padding(.horizontal, 14).frame(minHeight: 44)
-            .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Theme.ink.opacity(0.7), lineWidth: 1.5)).contentShape(.rect)
-            .opacity(configuration.isPressed ? 0.6 : 1)
+            .glossy(Theme.raised).contentShape(.rect).opacity(configuration.isPressed ? 0.6 : 1)
     }
 }
 
-/// Your own photo of the card, or its number when there is none.
-struct CardThumb: View {
-    let entry: Entry
-    var width: CGFloat = 52
-    @Environment(CardCollection.self) private var collection
+struct RoundIcon: View {
+    let name: String
+    var body: some View {
+        Image(systemName: name).font(.body.weight(.semibold)).foregroundStyle(Theme.ink).frame(width: 44, height: 44).glossy(Theme.raised, radius: 22)
+    }
+}
+
+struct ChromeTitle: View {
+    let text: String
+    var size: CGFloat = 32
+    var body: some View { Text(text).font(.system(size: size, weight: .heavy)).tracking(-size * 0.03).foregroundStyle(Theme.chrome).lineLimit(1).minimumScaleFactor(0.5) }
+}
+
+/// A track with a chrome knob, for skimming through a long row of cards.
+struct Scrubber: View {
+    let count: Int
+    @Binding var index: Int
 
     var body: some View {
-        Group {
-            if let photo = collection.photo(entry.id) {
-                Image(uiImage: photo).resizable().scaledToFill()
-            } else {
-                Theme.yellow.overlay(Text(entry.number.split(separator: "/").first.map(String.init) ?? "?").font(.caption.bold()).foregroundStyle(Theme.dark).minimumScaleFactor(0.6).padding(3))
-                    .overlay(RoundedRectangle(cornerRadius: width * 0.08).strokeBorder(Theme.dark.opacity(0.35), lineWidth: 1.5))
+        GeometryReader { space in
+            let span = max(1, space.size.width - 26)
+            let x = count > 1 ? span * CGFloat(index) / CGFloat(count - 1) : 0
+            ZStack(alignment: .leading) {
+                Capsule().fill(Color(hex: 0x2A2438)).frame(height: 8)
+                Capsule().fill(LinearGradient(colors: [Color(hex: 0xD9C2FF), Theme.purple], startPoint: .top, endPoint: .bottom)).frame(width: x + 13, height: 8)
+                Circle().fill(RadialGradient(colors: [.white, Color(hex: 0xD5CBE6), Color(hex: 0x8D7FAB)], center: UnitPoint(x: 0.5, y: 0.2), startRadius: 2, endRadius: 22))
+                    .frame(width: 26, height: 26).shadow(color: .black.opacity(0.7), radius: 4, y: 3).offset(x: x)
             }
+            .frame(maxHeight: .infinity).contentShape(.rect)
+            .gesture(DragGesture(minimumDistance: 0).onChanged { drag in
+                let part = (drag.location.x - 13) / span * CGFloat(count - 1)
+                index = min(count - 1, max(0, Int(part.rounded())))
+            })
         }
-        .frame(width: width, height: width * 88 / 63).clipShape(.rect(cornerRadius: width * 0.08)).accessibilityHidden(true)
-    }
-}
-
-struct QuantityStepper: View {
-    let entry: Entry
-    @Environment(CardCollection.self) private var collection
-
-    var body: some View {
-        HStack(spacing: 0) {
-            button("minus", "One fewer") { collection.setQuantity(entry.quantity - 1, for: entry.id) }
-            Text("\(entry.quantity)").font(.headline.monospacedDigit()).frame(minWidth: 26).accessibilityLabel("\(entry.quantity) owned")
-            button("plus", "One more") { collection.setQuantity(entry.quantity + 1, for: entry.id) }
-        }
-        .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Theme.ink.opacity(0.7), lineWidth: 1.5))
-    }
-
-    private func button(_ symbol: String, _ label: String, _ action: @escaping () -> Void) -> some View {
-        Button(action: action) { Image(systemName: symbol).font(.body.weight(.semibold)).frame(width: 44, height: 44).contentShape(.rect) }
-            .buttonStyle(.plain).accessibilityLabel(label)
-    }
-}
-
-/// The price, or why there is none.
-struct PriceText: View {
-    let entry: Entry
-    var font = Font.title2.bold()
-    @Environment(CardCollection.self) private var collection
-
-    var body: some View {
-        if let value = collection.value(entry) {
-            Text(collection.money(value)).font(font.monospacedDigit()).contentTransition(.numericText())
-        } else if collection.priceStates[entry.id] == .looking {
-            ProgressView().tint(Theme.ink).accessibilityLabel("Finding price")
-        } else {
-            Text(collection.priceStates[entry.id] == .offline ? "Offline" : "No price").font(.subheadline.weight(.semibold)).foregroundStyle(Theme.soft)
-        }
-    }
-}
-
-/// Says in one line whether a card is worth keeping aside.
-struct KeepBanner: View {
-    let entry: Entry
-    @Environment(CardCollection.self) private var collection
-
-    var body: some View {
-        if collection.isKeeper(entry) {
-            banner(entry.looksBasic ? "Looks basic, but keep this one" : "Keep this one", "star.fill", strong: true)
-        } else if let other = collection.hiddenKeeper(entry), let value = collection.value(other) {
-            banner("Check the finish: \(other.label) sells for \(collection.money(value))", "eye.fill", strong: false)
-        }
-    }
-
-    private func banner(_ text: String, _ symbol: String, strong: Bool) -> some View {
-        Label(text, systemImage: symbol).font(.subheadline.weight(.bold)).frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 12).padding(.vertical, 10)
-            .foregroundStyle(strong ? Theme.buttonText : Theme.ink).background(strong ? Theme.button : Theme.yellow.opacity(0.35), in: .rect(cornerRadius: 12))
-    }
-}
-
-/// Lets you say which version of the card you have.
-struct PrintingPicker: View {
-    let entry: Entry
-    @Environment(CardCollection.self) private var collection
-
-    var body: some View {
-        if entry.printings.count > 1 {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    ForEach(Array(entry.printings.enumerated()), id: \.offset) { i, p in
-                        let on = i == entry.chosen
-                        Button { collection.choosePrinting(i, for: entry.id) } label: {
-                            VStack(alignment: .leading, spacing: 1) {
-                                Text(p.label).font(.footnote.weight(on ? .bold : .medium))
-                                Text(collection.money(collection.value(p) ?? 0)).font(.footnote.monospacedDigit())
-                            }
-                            .padding(.horizontal, 12).frame(minHeight: 44)
-                            .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(on ? Theme.ink : Theme.line, lineWidth: on ? 2.5 : 1.5)).contentShape(.rect)
-                        }
-                        .buttonStyle(.plain).accessibilityAddTraits(on ? .isSelected : [])
-                    }
-                }
-                .padding(1)
-            }
-        }
+        .frame(height: 44)
+        .accessibilityElement().accessibilityLabel("Position").accessibilityValue("\(index + 1) of \(count)")
+        .accessibilityAdjustableAction { index = min(count - 1, max(0, index + ($0 == .increment ? 1 : -1))) }
     }
 }

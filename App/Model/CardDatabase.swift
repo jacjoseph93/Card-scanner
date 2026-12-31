@@ -14,7 +14,10 @@ enum Language: String, Codable, CaseIterable {
 }
 
 struct CardSet {
-    let id: String, code: String, printed: Int, date: String
+    let id: String
+    /// As printed on the card. A few sets go by two.
+    let codes: [String]
+    let printed: Int, date: String, series: String
     let en: String, ja: String, tw: String, cn: String
     let asian: Bool
 
@@ -33,6 +36,11 @@ struct Card {
     let index: Int, set: Int
     let local: String, kind: String, rarity: String
     let hp: Int, dex: [Int]
+    /// One letter for the energy type, G for Grass and so on. Empty for Trainers.
+    let type: String
+    /// "-" and sometimes more when the price service does not know this card, otherwise empty.
+    let suffix: String
+    var hasPrices: Bool { suffix.isEmpty }
     /// The name printed on English cards. On Asian cards it is the English name of the Pokémon, for reference.
     let en: String
     let ja: String, tw: String, cn: String
@@ -67,10 +75,10 @@ final class CardDatabase: Sendable {
         self.folder = folder
         sets = setText.split(separator: "\n").map { line in
             let f = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
-            return CardSet(id: f[1], code: f[2], printed: Int(f[3]) ?? 0, date: f[4], en: f[5], ja: f[6], tw: f[7], cn: f[8], asian: f[0] == "asia")
+            return CardSet(id: f[1], codes: f[2].split(separator: "|").map(String.init), printed: Int(f[3]) ?? 0, date: f[4], series: f[9], en: f[5], ja: f[6], tw: f[7], cn: f[8], asian: f[0] == "asia")
         }
         var cards: [Card] = [], folded: [[String]] = [], english: [String] = []
-        cards.reserveCapacity(40_000); folded.reserveCapacity(40_000)
+        cards.reserveCapacity(52_000); folded.reserveCapacity(52_000)
         var number: [String: [Int]] = [:], name: [String: [Int]] = [:], dex: [Int: [Int]] = [:], seen: [String: String] = [:]
         func fold(_ s: String) -> String {
             if let known = seen[s] { return known }
@@ -80,7 +88,7 @@ final class CardDatabase: Sendable {
             let f = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
             let i = cards.count, row = Int(f[0])!
             let card = Card(index: i, set: row, local: f[1], kind: f[2], rarity: f[3], hp: Int(f[4]) ?? 0,
-                            dex: f[5].split(separator: ",").compactMap { Int($0) }, en: f[6], ja: f[7], tw: f[8], cn: f[9])
+                            dex: f[5].split(separator: ",").compactMap { Int($0) }, type: f[10], suffix: f[11], en: f[6], ja: f[7], tw: f[8], cn: f[9])
             let names = (sets[row].asian ? [card.ja, card.tw, card.cn] : [card.en]).filter { !$0.isEmpty }.map(fold)
             cards.append(card); folded.append(names); english.append(fold(card.en))
             number[CardNumber.normal(card.local), default: []].append(i)
@@ -88,10 +96,10 @@ final class CardDatabase: Sendable {
             if card.dex.count == 1 { dex[card.dex[0], default: []].append(i) }
         }
         self.cards = cards; self.folded = folded; foldedEnglish = english
-        foldedSets = sets.map { folder.fold($0.en + $0.ja + $0.tw + $0.cn + $0.code) }
+        foldedSets = sets.map { folder.fold($0.en + $0.ja + $0.tw + $0.cn + $0.codes.joined()) }
         byNumber = number; byName = name; byDex = dex
         var codes: [String: [Int]] = [:]
-        for (i, s) in sets.enumerated() where s.code.count >= 2 { codes[s.code.uppercased(), default: []].append(i) }
+        for (i, s) in sets.enumerated() { for code in s.codes where code.count >= 2 { codes[code.uppercased(), default: []].append(i) } }
         self.codes = codes
     }
 
@@ -104,6 +112,14 @@ final class CardDatabase: Sendable {
     }
 
     func set(of card: Card) -> CardSet { sets[card.set] }
+    /// The same card always has the same key, whatever its place in the list.
+    func key(_ card: Card) -> String { "\(sets[card.set].id)-\(card.local)\(card.suffix)" }
+
+    /// How many cards a set has in one language.
+    func size(ofSet id: String, language: Language) -> Int {
+        guard let row = sets.firstIndex(where: { $0.id == id && $0.asian == (language != .english) }) else { return 0 }
+        return cards.reduce(0) { n, c in c.set == row && !(language == .english ? c.en : language == .japanese ? c.ja : language == .traditionalChinese ? c.tw : c.cn).isEmpty ? n + 1 : n }
+    }
 
     /// "025/165", or just the number when the set has no printed total.
     func printedNumber(_ card: Card) -> String {

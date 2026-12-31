@@ -93,6 +93,7 @@ struct CardMatch {
 
 struct CardMatcher {
     let database: CardDatabase
+    var languages = ScanLanguages.all
 
     func match(_ read: CardRead) -> CardMatch {
         var pool = Set<Int>()
@@ -110,19 +111,25 @@ struct CardMatcher {
             case .kana: if card.ja.isEmpty { continue }
             case .han: if card.tw.isEmpty, card.cn.isEmpty { continue }
             }
+            switch languages {
+            case .all: break
+            case .english: if set.asian { continue }
+            case .japanese: if card.ja.isEmpty { continue }
+            case .chinese: if card.tw.isEmpty, card.cn.isEmpty { continue }
+            }
             var score = 0.0
             let name = database.folded[i].map { Self.similarity($0, read.nameLines, lineChars) }.max() ?? 0
             if name > 0.6 { score += 5 * name }
             let number = read.number != nil && CardNumber.normal(card.local) == read.number
             if number { score += 4 }
             var total = false
-            if number, let promo = read.promoCode { total = Self.plain(set.code) == Self.plain(promo) || (promo == "P" && Self.plain(set.code).hasSuffix("P")) }
+            if number, let promo = read.promoCode { total = set.codes.contains { Self.plain($0) == Self.plain(promo) || (promo == "P" && Self.plain($0).hasSuffix("P")) } }
             if number, let t = read.total {
                 let lead = t.prefix { !$0.isNumber }
                 total = lead.isEmpty ? Int(t) == set.printed : CardNumber.normal(card.local).hasPrefix(lead)
             }
             if total { score += 3 } else if number, read.total != nil || read.promoCode != nil { score -= 1 }
-            if read.codes.contains(set.code.uppercased()) { score += 2.5 }
+            if set.codes.contains(where: { read.codes.contains($0.uppercased()) }) { score += 2.5 }
             if let hp = read.hp, card.hp > 0 { score += hp == card.hp ? 1.2 : -0.4 }
             if let dex = read.dex, !card.dex.isEmpty { score += card.dex.contains(dex) ? 1.5 : -1 }
             if let year = read.year, let released = Int(set.date.prefix(4)) {

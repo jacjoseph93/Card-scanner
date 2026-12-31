@@ -3,9 +3,11 @@
 //   git clone --depth 1 https://github.com/tcgdex/cards-database /tmp/tcgdex
 //   bun tools/build-cards.ts /tmp/tcgdex App/Resources
 //
-// sets.txt   region  id  code  printed  date  en  ja  zh-tw  zh-cn
-// cards.txt  setRow  localId  kind  rarity  hp  dex  en  ja  zh-tw  zh-cn
-import { readdirSync, existsSync, writeFileSync, mkdirSync } from 'node:fs'
+// sets.txt   region  id  codes  printed  date  en  ja  zh-tw  zh-cn  series   (codes: as printed on the card, split by |)
+// cards.txt  setRow  localId  kind  rarity  hp  dex  en  ja  zh-tw  zh-cn  type  suffix   (suffix: '-' when TCGdex does not have the card, so it has no price)
+//
+// Asian cards TCGdex lacks come from tools/extra-asia-*.tsv.
+import { readdirSync, existsSync, writeFileSync, mkdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 
 const [src, out] = process.argv.slice(2).map((p) => resolve(p))
@@ -16,7 +18,10 @@ const SKIP = new Set(['Pokémon TCG Pocket']) // digital-only cards
 const dirs = (p: string) => readdirSync(p, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort()
 const numeric = (a: string, b: string) => a.localeCompare(b, 'en', { numeric: true })
 
-type Row = { set: number; id: string; kind: string; rarity: string; hp: string; dex: number[]; en: string; ja: string; tw: string; cn: string }
+type Row = { set: number; id: string; kind: string; rarity: string; hp: string; dex: number[]; en: string; ja: string; tw: string; cn: string; type: string; extra: string }
+const TYPE: Record<string, string> = { Grass: 'G', Fire: 'R', Water: 'W', Lightning: 'L', Psychic: 'P', Fighting: 'F', Darkness: 'D', Metal: 'M', Fairy: 'Y', Dragon: 'N', Colorless: 'C' }
+// Japanese and Chinese sets carry no English series name, so it comes from the code printed on the card.
+const eastern = (c: string) => /^(BW|BK|BG|BT|HS|DS$|SC$|EBB|KK|KLD|GBR|SZD|MG$|MDB|PPD|PBG|WAK|CS1[tmp])/.test(c) ? 'Black & White' : /^(DP|Pt|Br$|Bd$|Bk$|Bb$|El$|Em$|EP08|MPS|CP[mrs]$)/.test(c) ? 'Diamond & Pearl' : /^L(\d|L|-P)/.test(c) ? 'HeartGold & SoulSilver' : /^(CP|XY|HXY|MMB|X30|Y30|SNP|20th)/.test(c) ? 'XY' : /^A[CS]\d/.test(c) ? 'Sun & Moon' : /^C?SV|^WCS23/.test(c) ? 'Scarlet & Violet' : /^C?SM/.test(c) ? 'Sun & Moon' : /^M/.test(c) ? 'Mega Evolution' : /^C?S/.test(c) ? 'Sword & Shield' : /^(PCG|ADV)/.test(c) ? 'EX' : /^PMCG/.test(c) ? 'Base' : /^E\d/.test(c) ? 'E-Card' : /^neo/.test(c) ? 'Neo' : 'Other'
 const sets: string[][] = []
 const cards: Row[] = []
 
@@ -41,16 +46,32 @@ for (const [region, folder] of [['en', 'data'], ['asia', 'data-asia']] as const)
           ja: region === 'asia' && set.name.ja ? clean(n.ja) : '',
           tw: region === 'asia' && set.name['zh-tw'] ? clean(n['zh-tw']) : '',
           cn: region === 'asia' && set.name['zh-cn'] ? clean(n['zh-cn']) : '',
+          type: TYPE[c.types?.[0]] ?? '', extra: '',
         })
       }
       if (!rows.length) continue
       const d = set.releaseDate
       const date = typeof d === 'string' ? d : (region === 'en' ? d?.en : d?.ja ?? d?.['zh-tw'] ?? d?.['zh-cn']) ?? Object.values(d ?? {})[0] ?? ''
       const code = region === 'en' ? set.abbreviations?.official ?? set.tcgOnline ?? '' : set.id
-      sets.push([region, set.id, clean(code), String(set.cardCount?.official ?? 0), String(date), clean(set.name.en), clean(set.name.ja), clean(set.name['zh-tw']), clean(set.name['zh-cn'])])
+      sets.push([region, set.id, clean(code), String(set.cardCount?.official ?? 0), String(date), clean(set.name.en), clean(set.name.ja), clean(set.name['zh-tw']), clean(set.name['zh-cn']), region === 'en' ? clean(set.serie?.name?.en) || 'Other' : eastern(set.id)])
       cards.push(...rows)
     }
   }
+}
+
+// Cards TCGdex does not have.
+const here = import.meta.dir
+const table = (f: string) => existsSync(join(here, f)) ? readFileSync(join(here, f), 'utf8').trimEnd().split('\n').map((l) => l.split('\t')) : []
+const rowOf = new Map(sets.map((s, i) => [s[0] + s[1], i])), known = new Map(cards.map((c) => [c.set + '/' + c.id, c]))
+for (const s of table('extra-asia-sets.tsv')) {
+  const i = rowOf.get('asia' + s[0])
+  if (i !== undefined) { for (const [from, to] of [[3, 6], [4, 7], [5, 8]]) sets[i][to] ||= s[from]; continue } // a printing TCGdex does not list yet
+  rowOf.set('asia' + s[0], sets.length); sets.push(['asia', s[0], [s[0], s[6]].filter(Boolean).join('|'), s[1], s[2], '', s[3], s[4], s[5], eastern(s[0])]) }
+for (const r of table('extra-asia-cards.tsv')) {
+  const set = rowOf.get('asia' + r[0]); if (set === undefined) continue
+  const same = r[10] ? undefined : known.get(set + '/' + r[1])
+  if (same) { same.ja ||= r[7]; same.tw ||= r[8]; same.cn ||= r[9]; continue }
+  cards.push({ set, id: r[1], kind: r[2], rarity: r[3], hp: +r[4] ? r[4] : '', dex: r[5] ? r[5].split(',').map(Number) : [], en: r[2] === 'P' ? '' : r[6], ja: r[7], tw: r[8], cn: r[9], type: '', extra: '-' + r[10] })
 }
 
 // English species name for each Pokédex number: the shortest name printed on an English card of that species alone.
@@ -88,9 +109,14 @@ for (const c of cards) if (!c.en && c.kind === 'P' && c.dex.length) {
   c.en = pre + parts.join(' & ') + (suf ? ' ' + suf.replace(/[☆★]/, 'Star') : '')
 }
 
+// A Pokémon with no type listed takes the one its species usually has.
+const typeOf = new Map<number, Map<string, number>>()
+for (const c of cards) if (c.type && c.dex.length === 1) { const m = typeOf.get(c.dex[0]) ?? typeOf.set(c.dex[0], new Map()).get(c.dex[0])!; m.set(c.type, (m.get(c.type) ?? 0) + 1) }
+for (const c of cards) if (!c.type && c.kind === 'P' && c.dex.length) c.type = [...(typeOf.get(c.dex[0]) ?? [])].sort((a, b) => b[1] - a[1])[0]?.[0] ?? ''
+
 mkdirSync(out, { recursive: true })
 writeFileSync(join(out, 'sets.txt'), sets.map((s) => s.join('\t')).join('\n') + '\n')
-writeFileSync(join(out, 'cards.txt'), cards.map((c) => [c.set, c.id, c.kind, c.rarity, c.hp, c.dex.join(','), c.en, c.ja, c.tw, c.cn].join('\t')).join('\n') + '\n')
+writeFileSync(join(out, 'cards.txt'), cards.map((c) => [c.set, c.id, c.kind, c.rarity, c.hp, c.dex.join(','), c.en, c.ja, c.tw, c.cn, c.type, c.extra].join('\t')).join('\n') + '\n')
 console.log(`filled ${fixedNames} Japanese names and ${fixedDex} Pokédex numbers`)
 const n = (k: keyof Row, r: string) => cards.filter((c) => c[k] && sets[c.set][0] === r).length
 console.log(`${sets.length} sets, ${cards.length} cards: English ${n('en', 'en')}, Japanese ${n('ja', 'asia')}, Traditional Chinese ${n('tw', 'asia')}, Simplified Chinese ${n('cn', 'asia')}`)

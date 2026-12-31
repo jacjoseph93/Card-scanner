@@ -1,6 +1,6 @@
-# Privacy policy for Card Scanner
+# Privacy policy for Jazka Scanner
 
-Last updated 30 December 2026
+Last updated 31 December 2026
 
 **Your photos and your list stay on your phone.** Cards are read on the phone itself. There is no account, no advertising, no analytics and no tracking.
 

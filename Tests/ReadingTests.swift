@@ -1,7 +1,7 @@
 #if !os(Linux)
 import UIKit
 import XCTest
-@testable import CardScanner
+@testable import Jazka
 
 /// Draws a plain card with real text and reads it back through the phone's own text reader.
 final class ReadingTests: XCTestCase {

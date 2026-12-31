@@ -76,13 +76,13 @@ final class ScanModel {
         }
     }
 
-    private func isSettled(_ card: Card) -> Bool { settled?.hasSuffix(":\(database.set(of: card).id)-\(card.local)") ?? false }
+    private func isSettled(_ card: Card) -> Bool { settled?.hasSuffix(":" + database.key(card)) ?? false }
 
     private func accept(_ entry: Entry, photo: UIImage?) {
         candidate = nil
         isNew = collection.add(entry, photo: photo); currentID = entry.id
-        hint = isNew ? "Added. Next card" : "Already in your list"
-        UINotificationFeedbackGenerator().notificationOccurred(isNew ? .success : .warning)
+        hint = isNew ? "Added. Next card" : collection.countRepeats ? "Another copy added" : "Already in your list"
+        if collection.buzz { UINotificationFeedbackGenerator().notificationOccurred(isNew || collection.countRepeats ? .success : .warning) }
     }
 
     // MARK: Questions
@@ -125,7 +125,7 @@ final class ScanModel {
 
     func importPhotos(_ images: [UIImage]) async {
         isImporting = true; defer { isImporting = false }
-        let matcher = CardMatcher(database: database); var missed = 0
+        let matcher = CardMatcher(database: database, languages: collection.scanLanguages); var missed = 0
         for (i, image) in images.enumerated() {
             hint = images.count > 1 ? "Reading photo \(i + 1) of \(images.count)" : "Reading photo"
             let result = await Task.detached(priority: .userInitiated) { () -> (CardRead, CardMatch, UIImage)? in

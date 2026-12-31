@@ -3,7 +3,7 @@ import FoundationNetworking
 #endif
 import UIKit
 import XCTest
-@testable import CardScanner
+@testable import Jazka
 
 @MainActor final class CollectionTests: XCTestCase {
     private func make(_ folder: URL? = nil) -> (CardCollection, URL) {
@@ -51,6 +51,19 @@ import XCTest
         XCTAssertEqual(c.count, 1)
         model.receive(nil, now: Date.now + 2); model.receive(good, now: Date.now + 3); model.receive(good, now: Date.now + 3.2)
         XCTAssertEqual(c.count, 1); XCTAssertFalse(model.isNew)
+    }
+
+    func testCountingDoubles() {
+        let (c, _) = make(); let e = entry("Pikachu 58/102", 7)
+        c.add(e); c.add(e); XCTAssertEqual(c.count, 1)
+        c.countRepeats = true; c.add(e); XCTAssertEqual(c.count, 2)
+    }
+
+    func testNamesInYourOrder() {
+        let (c, _) = make(); let card = database.search("ピカチュウ 025/165").first!, e = Entry(card: card, language: .japanese, database: database)
+        XCTAssertEqual(c.title(e), "Pikachu"); XCTAssertEqual(c.secondName(e), "ピカチュウ")
+        c.englishFirst = false; XCTAssertEqual(c.title(e), "ピカチュウ"); XCTAssertEqual(c.secondName(e), "Pikachu")
+        XCTAssertEqual(e.series, "Scarlet & Violet"); XCTAssertEqual(e.type, "L")
     }
 
     func testUnsureCardAsks() {

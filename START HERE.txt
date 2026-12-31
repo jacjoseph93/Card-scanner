@@ -1,12 +1,13 @@
-CARD SCANNER: PUTTING IT ON YOUR IPHONE
+JAZKA: PUTTING IT ON YOUR IPHONE
 
 You need your MacBook, your iPhone and its cable. No paid Apple membership for this part.
 
-1. Install Xcode from the Mac App Store. It is free, but a big download.
+1. Install Xcode. It is free, but a big download. On an older Mac, get Xcode 26.3 from
+   developer.apple.com/download/all, because the App Store only has the newest one.
 2. Open Xcode once. If it offers extra parts to download, tick iOS and let it finish.
-3. In this folder, double-click CardScanner.xcodeproj.
+3. In this folder, double-click Jazka.xcodeproj.
 4. In Xcode's menu bar: Xcode, Settings, Accounts. Press + and sign in with your Apple Account.
-5. In the left sidebar click the blue CardScanner icon at the top. Under Targets pick CardScanner,
+5. In the left sidebar click the blue Jazka icon at the top. Under Targets pick Jazka,
    then the Signing & Capabilities tab. Next to Team, choose your name.
 6. Plug in your iPhone, unlock it, and tap Trust if it asks.
 7. At the top of the Xcode window, click the device name and choose your iPhone.
@@ -20,8 +21,7 @@ Then press Play again.
 
 IF XCODE SHOWS A RED ERROR
 
-This is the app's first build on a Mac, so an error or two is likely. Copy the message, or take a
-screenshot, and send it to Claude in the same chat.
+Copy the message, or take a screenshot, and send it to Claude in the same chat.
 
 GOOD TO KNOW
 

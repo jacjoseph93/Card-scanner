@@ -1,7 +1,7 @@
 #if DEBUG
 import SwiftUI
 
-/// Sample content for screenshots. Launch with `-demo scan`, `ask`, `list` or `detail`. Prices here are made up. Not in the App Store build.
+/// Sample content for screenshots. Launch with `-demo scan`, `ask`, `list`, `sets` or `card`. Prices here are made up. Not in the App Store build.
 enum Demo {
     static let mode = UserDefaults.standard.string(forKey: "demo")
 
@@ -16,11 +16,13 @@ enum Demo {
     @MainActor static func fill(_ model: ScanModel, _ collection: CardCollection) {
         guard let mode else { return }
         let samples: [(String, String, Language, Double, Int)] = [
-            ("sv03.5", "056", .english, 0.4, 3), ("S8b", "025", .traditionalChinese, 3.1, 1), ("sv08", "057", .english, 1.2, 1), ("SV4a", "115", .japanese, 0.9, 2), ("SV2a", "025", .japanese, 9.8, 1)]
-        for (set, number, language, price, quantity) in samples {
+            ("sv03.5", "056", .english, 0.4, 3), ("S8b", "025", .traditionalChinese, 3.1, 1), ("base1", "15", .english, 88, 1), ("sv08", "057", .english, 1.2, 1), ("sv03.5", "143", .english, 0.5, 2),
+            ("SV4a", "115", .japanese, 0.9, 2), ("base1", "2", .english, 120, 1), ("sv03.5", "094", .english, 0.7, 1), ("SV2a", "006", .japanese, 14, 1), ("base1", "58", .english, 6.5, 4),
+            ("sv03.5", "001", .english, 0.3, 1), ("SV2a", "130", .japanese, 1.1, 1), ("sv03.5", "025", .english, 0.9, 1), ("SV2a", "025", .japanese, 9.8, 1)]
+        for (n, (set, number, language, price, quantity)) in samples.enumerated() {
             guard let card = model.database.cards.first(where: { model.database.set(of: $0).id == set && $0.local == number }) else { continue }
             var e = Entry(card: card, language: language, database: model.database)
-            e.priced = .now; e.quantity = quantity
+            e.priced = .now; e.quantity = quantity; e.added = .now.addingTimeInterval(Double(n - samples.count))
             e.printings = [Printing(label: "Normal", amount: price, currency: "USD", source: "Sample")]
             if language == .japanese { e.printings.append(Printing(label: "Poké Ball foil", amount: price * 2.4, currency: "USD", source: "Sample")) }
             collection.add(e)
@@ -38,11 +40,11 @@ enum Demo {
             GeometryReader { space in
                 let g = ScanView.guide(in: space.size)
                 ZStack {
-                    LinearGradient(colors: [Color(hex: 0x6B5A46), Color(hex: 0x3D3227)], startPoint: .top, endPoint: .bottom)
-                    RoundedRectangle(cornerRadius: g.width * 0.05).fill(Theme.yellow).overlay {
+                    RadialGradient(colors: [Color(hex: 0x2C1A56), Theme.night], center: UnitPoint(x: 0.5, y: 0.2), startRadius: 0, endRadius: 340)
+                    RoundedRectangle(cornerRadius: g.width * 0.05).fill(Color(hex: 0x1D1629)).overlay {
                         VStack(spacing: g.height * 0.04) {
-                            RoundedRectangle(cornerRadius: 4).fill(LinearGradient(colors: [Color(hex: 0x2F7F9A), Color(hex: 0x123C50)], startPoint: .top, endPoint: .bottom)).frame(height: g.height * 0.42).padding(.top, g.height * 0.1)
-                            ForEach(0..<3) { _ in RoundedRectangle(cornerRadius: 3).fill(Theme.dark.opacity(0.25)).frame(height: g.height * 0.03) }
+                            RoundedRectangle(cornerRadius: 4).fill(LinearGradient(colors: [Color(hex: 0x6A35D6), Color(hex: 0x241148)], startPoint: .top, endPoint: .bottom)).frame(height: g.height * 0.42).padding(.top, g.height * 0.1)
+                            ForEach(0..<3) { _ in RoundedRectangle(cornerRadius: 3).fill(.white.opacity(0.18)).frame(height: g.height * 0.03) }
                             Spacer()
                         }
                         .padding(g.width * 0.07)
