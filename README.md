@@ -4,6 +4,7 @@ A simple iPhone app for scanning raw (ungraded) Pokémon cards. Point the camera
 
 - **English, Japanese and Chinese.** 51,000 cards are built in. Japanese and Chinese cards show the English name too.
 - **Reads on the phone.** Photos are never uploaded. Only the card's ID goes out, to look up its price.
+- **Trading (practice for now).** Post a card, match with someone, then organise a meet-up or swap by tracked post with a printed address label. The people in it are pretend until Jazka has an online service to join real ones up.
 - **Your collection.** Flick through it like Cover Flow, browse by set or series, see what it is worth, and export a spreadsheet.
 
 ## What it can't do yet

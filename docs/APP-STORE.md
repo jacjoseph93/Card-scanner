@@ -37,6 +37,10 @@ In App Store Connect fill in the listing, then press **Add for Review**.
 - **Category:** Utilities.
 - **Description idea:** "Scan raw Pokémon cards in English, Japanese or Chinese. See what each one is worth, keep a list of what you have, and spot the plain-looking cards worth keeping. Unofficial and not affiliated with The Pokémon Company."
 
+## Before you submit: trading
+
+The Trade tab runs in practice mode, with pretend people. Apple turns down apps with unfinished features, so either connect it to an online service first, or hide the tab for the first release. Once real people can post and message each other, Apple also expects a way to report and block them, and the privacy answers above change because addresses and messages are collected.
+
 ## Before you charge money for it
 
 The prices come from TCGplayer and Cardmarket through TCGdex, which is free but doesn't publish terms for commercial use. Ask them first, or switch to a paid price service that licenses commercial use.

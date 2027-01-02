@@ -158,18 +158,7 @@ struct CollectionView: View {
         .padding(.horizontal, 14).frame(minHeight: 48).glossy(Theme.panel)
     }
 
-    private var switcher: some View {
-        HStack(spacing: 0) {
-            ForEach(Browse.allCases, id: \.self) { b in
-                Button { browse = b } label: {
-                    Text(b.rawValue).font(.subheadline.weight(.semibold)).foregroundStyle(browse == b ? .white : Theme.soft).frame(maxWidth: .infinity, minHeight: 42)
-                        .background { if browse == b { Color.clear.glossy(Theme.raised, radius: 11) } }.contentShape(.rect)
-                }
-                .buttonStyle(.plain).accessibilityAddTraits(browse == b ? .isSelected : [])
-            }
-        }
-        .padding(3).background(LinearGradient(colors: [Color(hex: 0x08060B), Color(hex: 0x1A1523)], startPoint: .top, endPoint: .bottom), in: .rect(cornerRadius: 14)).overlay { RoundedRectangle(cornerRadius: 14).strokeBorder(Theme.line) }
-    }
+    private var switcher: some View { Switcher(items: Browse.allCases.map { ($0, $0.rawValue) }, chosen: $browse) }
 
     private var filters: some View {
         let keepers = collection.entries.filter { collection.isKeeper($0) }.count

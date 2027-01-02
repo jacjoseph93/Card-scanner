@@ -79,6 +79,25 @@ struct ChromeTitle: View {
     var body: some View { Text(text).font(.system(size: size, weight: .heavy)).tracking(-size * 0.03).foregroundStyle(Theme.chrome).lineLimit(1).minimumScaleFactor(0.5) }
 }
 
+/// A sunken track with one raised choice.
+struct Switcher<Item: Hashable>: View {
+    let items: [(Item, String)]
+    @Binding var chosen: Item
+
+    var body: some View {
+        HStack(spacing: 0) {
+            ForEach(items, id: \.0) { item, title in
+                Button { chosen = item } label: {
+                    Text(title).font(.subheadline.weight(.semibold)).foregroundStyle(chosen == item ? .white : Theme.soft).frame(maxWidth: .infinity, minHeight: 42)
+                        .background { if chosen == item { Color.clear.glossy(Theme.raised, radius: 11) } }.contentShape(.rect)
+                }
+                .buttonStyle(.plain).accessibilityAddTraits(chosen == item ? .isSelected : [])
+            }
+        }
+        .padding(3).background(LinearGradient(colors: [Color(hex: 0x08060B), Color(hex: 0x1A1523)], startPoint: .top, endPoint: .bottom), in: .rect(cornerRadius: 14)).overlay { RoundedRectangle(cornerRadius: 14).strokeBorder(Theme.line) }
+    }
+}
+
 /// A track with a chrome knob, for skimming through a long row of cards.
 struct Scrubber: View {
     let count: Int

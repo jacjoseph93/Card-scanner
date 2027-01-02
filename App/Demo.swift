@@ -1,7 +1,7 @@
 #if DEBUG
 import SwiftUI
 
-/// Sample content for screenshots. Launch with `-demo scan`, `ask`, `list`, `sets` or `card`. Prices here are made up. Not in the App Store build.
+/// Sample content for screenshots. Launch with `-demo scan`, `ask`, `list`, `sets`, `card`, `trade`, `trade-meet` or `trade-post`. Prices here are made up. Not in the App Store build.
 enum Demo {
     static let mode = UserDefaults.standard.string(forKey: "demo")
 
@@ -33,6 +33,28 @@ enum Demo {
             question = .init(options: Array(model.database.search("Pikachu 58").prefix(4)), language: .english, read: read, photo: nil)
         }
         model.demo(current: collection.entries.first?.id, question: question)
+    }
+
+    /// Trading set up part way through, with made-up people and prices.
+    @MainActor static func trades(_ database: CardDatabase, _ collection: CardCollection) -> TradeBook? {
+        guard let mode else { return nil }
+        let prices = [140.0, 88, 42, 6.5]
+        let samples = zip(database.samples(["base1-2", "base1-15", "base1-10", "base1-58"]), prices).map { card, price in var c = card; c.price = price; return c }
+        let owned = collection.entries.max { (collection.value($0) ?? 0) < (collection.value($1) ?? 0) }.map { TradeCard($0) }
+        let backend = PracticeBackend(samples: samples, wanted: owned, delay: .seconds(mode.hasPrefix("trade") ? 0 : 2))
+        let book = TradeBook(folder: URL.temporaryDirectory.appending(path: "demo-trades-\(UUID().uuidString)"), defaults: UserDefaults(suiteName: "demo-\(UUID().uuidString)") ?? .standard, backend: backend)
+        guard mode == "trade-meet" || mode == "trade-post", let owned, let first = book.open.first else { return book }
+        _ = book.offer(owned, condition: .nearMint, for: first, name: "Jazka"); backend.answer(book.me); book.reload(backend.people)
+        guard let deal = book.deals.first else { return book }
+        _ = book.suggest(mode == "trade-post" ? .post : .meet, place: "Chapel Street library", when: .now.addingTimeInterval(172_800), for: deal)
+        if mode == "trade-post" { _ = book.share(PostalAddress(name: "Jazka Sample", street: "PO Box 1", suburb: "Sampletown", state: "VIC", postcode: "0000"), in: deal) }
+        backend.answer(book.me); book.reload(backend.people)
+        return book
+    }
+
+    @MainActor static func path(_ trades: TradeBook) -> [TradeRoute] {
+        guard let mode, mode.hasPrefix("trade-"), let deal = trades.deals.first else { return [] }
+        return [.deal(deal.id)]
     }
 
     struct Backdrop: View {

@@ -135,6 +135,8 @@ struct CardInfo: View {
     let entry: Entry
     let removed: () -> Void
     @Environment(CardCollection.self) private var collection
+    @Environment(TradeBook.self) private var trades: TradeBook?
+    @Environment(\.dismiss) private var dismiss
     @State private var confirming = false
 
     private static let ebay = ["AUD": "com.au", "GBP": "co.uk", "CAD": "ca", "EUR": "de", "HKD": "com.hk", "SGD": "com.sg"]
@@ -151,6 +153,7 @@ struct CardInfo: View {
                 QuantityStepper(entry: entry)
                 if entry.hasPrices { Button("Update price") { collection.updatePrice(entry.id, force: true) }.buttonStyle(RaisedButton()) }
             }
+            if let trades { Button { trades.starting = entry.id; dismiss() } label: { Label("Trade this card", systemImage: "arrow.left.arrow.right") }.buttonStyle(RaisedButton()) }
             Divider().overlay(Theme.line)
             LazyVGrid(columns: [GridItem(.flexible(), alignment: .topLeading), GridItem(.flexible(), alignment: .topLeading)], alignment: .leading, spacing: 14) {
                 ForEach(facts, id: \.0) { fact in

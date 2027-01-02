@@ -3,6 +3,7 @@ import SwiftUI
 @main
 struct JazkaApp: App {
     @State private var scan: ScanModel?
+    @State private var trades: TradeBook?
     @State private var collection = JazkaApp.makeCollection()
     @State private var splashDone = false
 
@@ -10,7 +11,7 @@ struct JazkaApp: App {
         WindowGroup {
             ZStack {
                 Color.black.ignoresSafeArea()
-                if let scan { MainView(scan: scan) }
+                if let scan, let trades { MainView(scan: scan).environment(trades) }
                 if !splashDone || scan == nil { SplashView().transition(.opacity.combined(with: .scale(scale: 1.05))) }
             }
             .environment(collection)
@@ -25,11 +26,21 @@ struct JazkaApp: App {
                 #if DEBUG
                 Demo.fill(model, collection)
                 #endif
+                trades = JazkaApp.makeTrades(database, collection)
                 scan = model
                 try? await Task.sleep(for: .seconds(max(0.1, 1.7 - Date.now.timeIntervalSince(opened))))
                 withAnimation(.easeIn(duration: 0.4)) { splashDone = true }
             }
         }
+    }
+
+    /// Trading runs in practice mode until there is an online service to join people up.
+    private static func makeTrades(_ database: CardDatabase, _ collection: CardCollection) -> TradeBook {
+        #if DEBUG
+        if let demo = Demo.trades(database, collection) { return demo }
+        #endif
+        let samples = database.samples(["base1-2", "base1-15", "base1-10", "base1-58"])
+        return TradeBook(backend: PracticeBackend(samples: samples, wanted: collection.entries.first.map { TradeCard($0) }))
     }
 
     private static func makeCollection() -> CardCollection {
@@ -44,13 +55,16 @@ struct MainView: View {
     let scan: ScanModel
     @Environment(CardCollection.self) private var collection
     @Environment(\.scenePhase) private var phase
+    @Environment(TradeBook.self) private var trades
     @State private var tab = MainView.firstTab
+    @State private var trading: [TradeRoute] = []
 
-    enum Tab { case scan, collection }
+    enum Tab { case scan, collection, trade }
 
     private static var firstTab: Tab {
         #if DEBUG
         if let mode = Demo.mode, ["list", "sets", "card"].contains(mode) { return .collection }
+        if Demo.mode?.hasPrefix("trade") == true { return .trade }
         #endif
         return .scan
     }
@@ -59,28 +73,39 @@ struct MainView: View {
         ZStack {
             ScanView(model: scan, isShowing: tab == .scan).opacity(tab == .scan ? 1 : 0).allowsHitTesting(tab == .scan).accessibilityHidden(tab != .scan)
             CollectionView(database: scan.database, isShowing: tab == .collection) { tab = .scan }.opacity(tab == .collection ? 1 : 0).allowsHitTesting(tab == .collection).accessibilityHidden(tab != .collection)
+            TradeView(database: scan.database, path: $trading) { tab = .scan }.opacity(tab == .trade ? 1 : 0).allowsHitTesting(tab == .trade).accessibilityHidden(tab != .trade)
         }
-        .safeAreaInset(edge: .bottom, spacing: 0) { tabs }
-        .ignoresSafeArea(.keyboard, edges: .bottom)
+        .safeAreaInset(edge: .bottom, spacing: 0) { if !typingPage { tabs } }
+        .ignoresSafeArea(typingPage ? [] : .keyboard, edges: .bottom)
+        .onChange(of: trades.starting) { _, id in
+            if let id { trades.starting = nil; trading = [.new(id)]; tab = .trade }
+        }
+        #if DEBUG
+        .onAppear { trading = Demo.path(trades) }
+        #endif
         .task { await collection.refreshPrices() }
         .onChange(of: phase) { _, now in
             if now == .background { collection.saveNow() }
         }
     }
 
+    /// Pages opened inside Trade have things to type, so the keyboard moves them up and the tab bar steps aside.
+    private var typingPage: Bool { tab == .trade && !trading.isEmpty }
+
     private var tabs: some View {
         HStack(spacing: 0) {
             button(.scan, "Scan", "viewfinder")
             button(.collection, "Collection", "rectangle.portrait.on.rectangle.portrait.fill")
+            button(.trade, "Trade", "arrow.left.arrow.right", badge: trades.needsYou)
         }
         .padding(5).background(.ultraThinMaterial, in: .capsule).glossy(LinearGradient(colors: [Color(hex: 0x4A4060).opacity(0.7), Color(hex: 0x120E1A).opacity(0.8)], startPoint: .top, endPoint: .bottom), radius: 33)
         .frame(maxWidth: 340).padding(.horizontal, 16).padding(.top, 8).padding(.bottom, 4)
     }
 
-    private func button(_ which: Tab, _ title: String, _ symbol: String) -> some View {
+    private func button(_ which: Tab, _ title: String, _ symbol: String, badge: Int = 0) -> some View {
         let on = tab == which
         return Button { tab = which } label: {
-            VStack(spacing: 3) { Image(systemName: symbol).font(.body.weight(.semibold)); Text(title).font(.caption.weight(.semibold)) }
+            VStack(spacing: 3) { Image(systemName: symbol).font(.body.weight(.semibold)).overlay(alignment: .topTrailing) { if badge > 0 { Text("\(badge)").font(.caption2.bold()).foregroundStyle(.white).padding(.horizontal, 5).frame(minWidth: 18, minHeight: 18).background(Theme.purple, in: .capsule).offset(x: 15, y: -7).accessibilityLabel("\(badge) new") } }; Text(title).font(.caption.weight(.semibold)) }
                 .foregroundStyle(on ? Color.white : Theme.soft).frame(maxWidth: .infinity, minHeight: 52)
                 .background { if on { Color.clear.glossy(Theme.shine, radius: 27).shadow(color: Theme.purple.opacity(0.45), radius: 8, y: 4) } }.contentShape(.capsule)
         }

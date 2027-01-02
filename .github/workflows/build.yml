@@ -42,7 +42,7 @@ jobs:
           mkdir -p shots
           for look in dark; do
             xcrun simctl ui "$SIM" appearance $look
-            for mode in scan ask list sets card; do
+            for mode in scan ask list sets card trade trade-meet trade-post; do
               xcrun simctl terminate "$SIM" com.jacjoseph.jazka 2>/dev/null || true
               xcrun simctl launch "$SIM" com.jacjoseph.jazka -demo $mode >/dev/null
               sleep 6
